@@ -4,6 +4,7 @@ void main() {
   runApp(const MyApp());
 }
 //hi farouk
+//blablabla
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
