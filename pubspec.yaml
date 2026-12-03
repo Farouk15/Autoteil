@@ -88,10 +88,10 @@ flutter:
         - asset: assets/fonts/noto_sans_arabic/NotoSansArabic-Bold.ttf
           weight: 700
 
-  # To add assets to your application, add an assets section, like this:
-  # assets:
-  #   - images/a_dot_burr.jpeg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    # Welcome hero photo (supplied by the product owner; dealer watermark
+    # cropped and plate blurred).
+    - assets/images/hero_gt3rs.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

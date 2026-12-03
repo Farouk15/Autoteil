@@ -27,6 +27,22 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختصار للعرض التجريبي — هذا ليس تسجيل دخول حقيقيًا.';
 
   @override
+  String get heroEyebrow => 'AutoTeil · القاهرة والجيزة';
+
+  @override
+  String get heroTitle => 'عناية دقيقة بالسيارة التي تحبها.';
+
+  @override
+  String get heroSubtitle =>
+      'جراجك وسجل الصيانة ومراكز الخدمة الموثوقة — في مكان واحد.';
+
+  @override
+  String get heroCta => 'ابدأ الآن';
+
+  @override
+  String get heroImageLabel => 'سيارة رياضية حمراء على طريق صحراوي';
+
+  @override
   String get roleCarOwnerTitle => 'مالك السيارة';
 
   @override

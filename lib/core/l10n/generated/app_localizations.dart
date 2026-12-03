@@ -128,6 +128,36 @@ abstract class AppLocalizations {
   /// **'Demo shortcut — this is not a real sign-in.'**
   String get roleSelectorSubtitle;
 
+  /// No description provided for @heroEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'AUTOTEIL · CAIRO & GIZA'**
+  String get heroEyebrow;
+
+  /// No description provided for @heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision care for the car you love.'**
+  String get heroTitle;
+
+  /// No description provided for @heroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your garage, service history and trusted workshops — engineered into one place.'**
+  String get heroSubtitle;
+
+  /// No description provided for @heroCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get heroCta;
+
+  /// No description provided for @heroImageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Red sports car on a desert road'**
+  String get heroImageLabel;
+
   /// No description provided for @roleCarOwnerTitle.
   ///
   /// In en, this message translates to:

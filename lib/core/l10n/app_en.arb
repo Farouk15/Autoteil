@@ -7,6 +7,11 @@
 
   "roleSelectorTitle": "Choose a demo experience",
   "roleSelectorSubtitle": "Demo shortcut — this is not a real sign-in.",
+  "heroEyebrow": "AUTOTEIL · CAIRO & GIZA",
+  "heroTitle": "Precision care for the car you love.",
+  "heroSubtitle": "Your garage, service history and trusted workshops — engineered into one place.",
+  "heroCta": "Get started",
+  "heroImageLabel": "Red sports car on a desert road",
   "roleCarOwnerTitle": "Car Owner",
   "roleCarOwnerDescription": "Garage, maintenance history, service centers and spare parts.",
   "roleServiceCenterTitle": "Service Center",

@@ -27,6 +27,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Demo shortcut — this is not a real sign-in.';
 
   @override
+  String get heroEyebrow => 'AUTOTEIL · CAIRO & GIZA';
+
+  @override
+  String get heroTitle => 'Precision care for the car you love.';
+
+  @override
+  String get heroSubtitle =>
+      'Your garage, service history and trusted workshops — engineered into one place.';
+
+  @override
+  String get heroCta => 'Get started';
+
+  @override
+  String get heroImageLabel => 'Red sports car on a desert road';
+
+  @override
   String get roleCarOwnerTitle => 'Car Owner';
 
   @override
