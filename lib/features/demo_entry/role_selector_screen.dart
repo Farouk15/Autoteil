@@ -4,7 +4,6 @@ import '../../app/routes.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_theme.dart';
 import '../../core/widgets/autoteil_wordmark.dart';
 import '../../core/widgets/demo_badge.dart';
 import '../../core/widgets/glass_backdrop.dart';
@@ -50,22 +49,17 @@ class _RoleSelectorScreenState extends State<RoleSelectorScreen> {
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final colors = AutoTeilColors.of(context);
-    // The hero and its app bar are always dark, in both app themes.
-    final heroTheme = AppTheme.dark(Localizations.localeOf(context));
 
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: Theme(
-          data: heroTheme,
-          child: AppBar(
-            title: const AutoTeilWordmark(),
-            actions: const [
-              LanguageToggleButton(),
-              ThemeToggleButton(),
-              SizedBox(width: AppSpacing.xs),
-            ],
-          ),
+        child: AppBar(
+          title: const AutoTeilWordmark(),
+          actions: const [
+            LanguageToggleButton(),
+            ThemeToggleButton(),
+            SizedBox(width: AppSpacing.xs),
+          ],
         ),
       ),
       // Eager (not a lazy ListView): the role cards below a tall hero must
@@ -75,12 +69,9 @@ class _RoleSelectorScreenState extends State<RoleSelectorScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Theme(
-              data: heroTheme,
-              child: WelcomeHero(
-                scrollController: _scroll,
-                onGetStarted: _scrollToRoles,
-              ),
+            WelcomeHero(
+              scrollController: _scroll,
+              onGetStarted: _scrollToRoles,
             ),
             GlassBackdrop(
               child: Align(

@@ -50,8 +50,7 @@ quality, trust and simplicity. It must not look like a racing game.
   Racing Red        `#D71920`   Primary accent (actions, active states)
   Hot Pink          `#FF2D8D`   Secondary accent; hot-pink gradient start
   Hot Pink Deep     `#D41475`   Hot-pink gradient end; text-safe pink
-  Off White         `#F2F2F0`   Brand off-white
-  Light Canvas      `#F8F7FA`   Light-mode background (all screens)
+  Off White         `#F2F2F0`   Light-mode background (all screens)
   Dark Graphite     `#25292E`   Dark-mode cards, surfaces, navigation
   Metallic Silver   `#A7ADB4`   Borders, secondary elements, dark secondary text
   Success           `#16A36A`   Healthy, paid, in-stock
@@ -81,20 +80,23 @@ Subtle glassmorphism (2026-12-03), applied through shared theme and
 widgets only, no screen redesign:
 
 -   Cards (`GlassCard`, a drop-in for `Card`, also inside `SurfaceCard`
-    and `MetricCard`; fill/border/shadow from `CardTheme`).
-    **Light mode (2026-12-03):** clean, opaque white cards on the flat
-    `#F8F7FA` canvas, no page glow and no blur; the glass reads through a
-    4% Hot Pink corner tint, a hairline fading from 25% Hot Pink and an 8%
-    graphite shadow. **Dark mode:** 30% opacity Dark Graphite fill, a
-    25px backdrop blur (Gaussian sigma, logical px) clipped to the card
-    shape, a
-    hairline that fades from a 35% Hot Pink top-start corner into the
-    neutral border, a 5% Hot Pink sheen on the same corner, and a soft
-    elevation-3 shadow. Implemented by `GlassBorder`.
+    and `MetricCard`; fill/border/shadow from `CardTheme`): a
+    translucent fill with a 25px backdrop blur (Gaussian sigma, logical
+    px) clipped to the card shape, a hairline that fades from a 35% Hot
+    Pink top-start corner into the neutral border, a 5% Hot Pink sheen on
+    the same corner, and a soft elevation-3 shadow (`GlassBorder`).
+    -   Dark: 30% Dark Graphite fill, 40% black shadow.
+    -   Light (2026-12-03): the same glass adapted to a bright canvas:
+        70% white fill (denser so cards stay distinct from Off White)
+        and a 12% Hot Pink Deep shadow, so what shows through the card
+        reads as a soft pink glow rather than grey.
 -   `PageBody`, `FormPageBody` and the welcome page's role section sit on
-    `GlassBackdrop`: in dark mode only, a faint pink glow (top-end) and red glow
-    (bottom-start) behind content so the translucency reads. Both glows
-    mirror in RTL.
+    `GlassBackdrop`: a faint pink glow (top-end; light 10%, dark 14%)
+    and red glow (bottom-start; light 6%, dark 7%) behind content so the
+    translucency reads. Both glows mirror in RTL.
+-   The welcome hero and its app bar follow the app theme: light canvas
+    in light mode, Graphite Black in dark mode. Its headline warms into
+    Hot Pink Deep (light) or Hot Pink (dark).
 -   Selected navigation items and chips use a pink `activeIndicator`
     tint; their icon stays Racing Red.
 -   Blur uses `BackdropFilter.grouped` under one `BackdropGroup` per
@@ -106,7 +108,7 @@ widgets only, no screen redesign:
 
   Token              Light       Dark
   ------------------ ----------- -----------
-  `canvas`           `#F8F7FA`   `#111315`
+  `canvas`           `#F2F2F0`   `#111315`
   `surface`          `#FFFFFF`   `#25292E`
   `surfaceNested`    `#EBEBE8`   `#1B1E22`
   `border`           `#DCDEE0`   `#363B41`

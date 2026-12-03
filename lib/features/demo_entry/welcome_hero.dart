@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/glass_backdrop.dart';
 
 /// Cinematic welcome hero: headline above a full-width car photo that melts
-/// into the dark canvas. Always dark, in both app themes.
+/// into the canvas. Follows the app theme (light or dark).
 ///
 /// The photo is never cropped or stretched: it always fits the available
 /// width (max [_maxImageWidth]) at its native aspect ratio, because the car
@@ -71,9 +72,12 @@ class _WelcomeHeroState extends State<WelcomeHero>
 
   @override
   Widget build(BuildContext context) {
-    const colors = AutoTeilColors.dark;
-    return ColoredBox(
-      color: colors.canvas,
+    final colors = AutoTeilColors.of(context);
+    final light = Theme.of(context).brightness == Brightness.light;
+    // Light mode: the hero sits on the same hot-pink glow as the rest of
+    // the page. Dark mode keeps its flat Graphite Black canvas.
+    final hero = ColoredBox(
+      color: light ? AppPalette.transparentBlack : colors.canvas,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth;
@@ -133,6 +137,7 @@ class _WelcomeHeroState extends State<WelcomeHero>
         },
       ),
     );
+    return light ? GlassBackdrop(child: hero) : hero;
   }
 }
 
@@ -178,7 +183,7 @@ class _HeroCopy extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const colors = AutoTeilColors.dark;
+    final colors = AutoTeilColors.of(context);
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final latin = Localizations.localeOf(context).languageCode != 'ar';
@@ -225,7 +230,13 @@ class _HeroCopy extends StatelessWidget {
           child: Semantics(
             header: true,
             child: _GradientText(
-              gradient: _titleGradient,
+              gradient: _titleGradient(
+                colors.textPrimary,
+                Theme.of(context).brightness == Brightness.dark
+                    ? AppPalette.hotPink
+                    : AppPalette.hotPinkDeep,
+                light: Theme.of(context).brightness == Brightness.light,
+              ),
               child: Text(
                 l10n.heroTitle,
                 style: text.displaySmall?.copyWith(
@@ -312,7 +323,7 @@ class _HeroImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canvas = AutoTeilColors.dark.canvas;
+    final canvas = AutoTeilColors.of(context).canvas;
     final height = width / WelcomeHero.imageAspectRatio;
     final t = Curves.easeOutCubic.transform(
       (entrance.value / 0.85).clamp(0.0, 1.0),
@@ -424,13 +435,19 @@ class _HeroImage extends StatelessWidget {
   }
 }
 
-/// Hero headline: white that warms into Hot Pink towards the line end.
-const _titleGradient = LinearGradient(
-  begin: AlignmentDirectional.centerStart,
-  end: AlignmentDirectional.centerEnd,
-  colors: [AppPalette.white, AppPalette.white, AppPalette.hotPink],
-  stops: [0, 0.45, 1],
-);
+/// Hero headline: the text colour warming into pink towards the line end.
+/// Dark: white into Hot Pink (5.3:1 on Graphite Black). Light: a wider
+/// hot-pink run, Hot Pink Deep (4.8:1 on the light canvas) into Hot Pink
+/// (3.3:1, above the 3:1 large-text minimum at this size and weight).
+LinearGradient _titleGradient(Color text, Color pink, {required bool light}) =>
+    LinearGradient(
+      begin: AlignmentDirectional.centerStart,
+      end: AlignmentDirectional.centerEnd,
+      colors: light
+          ? [text, text, AppPalette.hotPinkDeep, AppPalette.hotPink]
+          : [text, text, pink],
+      stops: light ? const [0, 0.3, 0.7, 1] : const [0, 0.45, 1],
+    );
 
 /// Paints [child] (text) with [gradient], resolving start/end for RTL.
 class _GradientText extends StatelessWidget {

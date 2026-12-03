@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:io';
 
+import 'package:autoteil/features/demo_entry/welcome_hero.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,24 +51,37 @@ Future<void> _open(WidgetTester tester, String role) async {
 
 void main() {
   setUpAll(_loadFonts);
+  // Phone at 360dp (smallest supported width), light/dark, English/Arabic.
+  const size = Size(360, 780);
   for (final dark in [false, true]) {
-    for (final role in ['Car Owner', 'Service Center']) {
-      for (final lang in ['en', 'ar']) {
-        if (lang == 'ar' && role == 'Service Center') continue;
-        final name =
-            'glass_${role.split(' ').first.toLowerCase()}_${lang}_${dark ? 'dark' : 'light'}';
+    for (final lang in ['en', 'ar']) {
+      for (final page in ['welcome', 'car', 'service']) {
+        if (lang == 'ar' && page == 'service') continue;
+        final name = 'glass_${page}_${lang}_${dark ? 'dark' : 'light'}';
         testWidgets(name, (tester) async {
           debugDisableShadows = false;
-          final h = await pumpDemoApp(tester, size: const Size(390, 844));
+          final h = await pumpDemoApp(tester, size: size, locale: Locale(lang));
           if (dark) h.settings.setThemeMode(ThemeMode.dark);
           await tester.pumpAndSettle();
-          await _open(tester, role);
-          if (lang == 'ar') {
-            h.settings.setLocale(const Locale('ar'));
-            await tester.pumpAndSettle();
+          if (page == 'welcome') {
+            await tester.runAsync(() async {
+              await precacheImage(
+                const AssetImage(WelcomeHero.imageAsset),
+                tester.element(find.byType(WelcomeHero)),
+              );
+            });
+          } else {
+            await _open(
+              tester,
+              lang == 'ar'
+                  ? 'مالك السيارة'
+                  : page == 'car'
+                  ? 'Car Owner'
+                  : 'Service Center',
+            );
           }
           tester.view.devicePixelRatio = 2;
-          tester.view.physicalSize = const Size(780, 1688);
+          tester.view.physicalSize = size * 2;
           await tester.pumpAndSettle();
           await expectLater(
             find.byType(MaterialApp),

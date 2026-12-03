@@ -46,26 +46,34 @@ abstract final class AppPalette {
 
   // Subtle glassmorphism (DESIGN.md §2.2): translucent surfaces, hairline
   // borders, soft shadows and a faint ambient glow behind page content.
-  // Light mode keeps cards clean, opaque white on the off-white canvas;
-  // the glass reads through a faint pink tint, hairline and soft shadow.
-  static const lightGlassSurface = white;
+  // Light mode is the same glass adapted to a bright canvas: frosted white
+  // (denser than dark's 30% so cards stay distinct from the off-white
+  // canvas) and a pink-tinted shadow, so the shadow that shows through a
+  // translucent card reads as a soft glow instead of grey.
+  static const lightGlassSurface = Color(0xB3FFFFFF); // white, 70%
   static const lightGlassBorder = Color(0xCCDCDEE0); // lightBorder, 80%
-  static const lightGlassShadow = Color(0x14111315); // graphite, 8%
+  static const lightGlassShadow = Color(0x1FD41475); // hotPinkDeep, 12%
   static const darkGlassSurface = Color(0x4D25292E); // darkGraphite, 30%
   static const darkGlassBorder = Color(0x1FFFFFFF); // white, 12%
   static const darkGlassShadow = Color(0x66000000); // black, 40%
-  static const lightGlassEdgeHighlight = Color(0x40FF2D8D); // hotPink, 25%
-  static const lightGlassSheen = Color(0x0AFF2D8D); // hotPink, 4%
+  // Light mode carries more hot pink than dark: a brighter canvas needs
+  // stronger tints for the pink gradients to read.
+  static const lightGlassEdgeHighlight = Color(0x73FF2D8D); // hotPink, 45%
+  static const lightGlassSheen = Color(0x17FF2D8D); // hotPink, 9%
+  static const lightAmbientGlow = Color(0x2EFF2D8D); // hotPink, 18%
+  static const lightAmbientGlowPink = Color(0x1FD41475); // hotPinkDeep, 12%
   static const darkGlassEdgeHighlight = Color(0x59FF2D8D); // hotPink, 35%
   static const darkGlassSheen = Color(0x0DFF2D8D); // hotPink, 5%
   static const darkAmbientGlow = Color(0x24FF2D8D); // hotPink, 14%
   static const darkAmbientGlowRed = Color(0x12D71920); // racingRed, 7%
-  // Light mode has a flat, consistent off-white background (no glow).
-  static const transparent = Color(0x00000000);
   static const lightActiveIndicator = Color(0x24D41475); // hotPinkDeep, 14%
   static const darkActiveIndicator = Color(0x33FF2D8D); // hotPink, 20%
 
   static const productImageBackground = white; // bg.product.image
+
+  // Alpha masks (not visible colours) for fades.
+  static const transparentBlack = Color(0x00000000);
+  static const opaqueBlack = Color(0xFF000000);
 }
 
 /// Semantic colours exposed to widgets through the theme.
@@ -179,11 +187,11 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     glassSurface: AppPalette.lightGlassSurface,
     glassBorder: AppPalette.lightGlassBorder,
     glassShadow: AppPalette.lightGlassShadow,
-    ambientGlow: AppPalette.transparent,
+    ambientGlow: AppPalette.lightAmbientGlow,
     activeIndicator: AppPalette.lightActiveIndicator,
     glassEdgeHighlight: AppPalette.lightGlassEdgeHighlight,
     glassSheen: AppPalette.lightGlassSheen,
-    ambientGlowSecondary: AppPalette.transparent,
+    ambientGlowSecondary: AppPalette.lightAmbientGlowPink,
   );
 
   static const dark = AutoTeilColors(
