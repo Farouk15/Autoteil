@@ -1352,4 +1352,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myGarage => 'My Garage';
+
+  @override
+  String get mapViewButton => 'Map view';
+
+  @override
+  String get mapTitle => 'Centers map';
+
+  @override
+  String get mapListView => 'List view';
+
+  @override
+  String get mapLocating => 'Finding your location…';
+
+  @override
+  String get mapLocationShown => 'Your approximate location is shown in blue.';
+
+  @override
+  String get mapLocationDenied =>
+      'Location permission was not given, so your position isn\'t shown. You can still browse all centers on the map.';
+
+  @override
+  String get mapLocationUnavailable =>
+      'Your location is unavailable right now, so your position isn\'t shown. You can still browse all centers on the map.';
+
+  @override
+  String get mapYourLocation => 'Your location';
+
+  @override
+  String get mapGoToMyLocation => 'Go to my location';
+
+  @override
+  String get mapShowAllCenters => 'Show all centers';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get mapViewCenterDetails => 'View center details';
+
+  @override
+  String get mapCloseCard => 'Close';
+
+  @override
+  String mapCenterMarker(String name, String area) {
+    return '$name, $area. Tap for details';
+  }
+
+  @override
+  String get mapDemoLocationsNote =>
+      'Demo map positions are fictional and approximate.';
+
+  @override
+  String get mapAttribution => '© OpenStreetMap contributors';
 }

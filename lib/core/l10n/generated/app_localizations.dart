@@ -2437,6 +2437,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Garage'**
   String get myGarage;
+
+  /// No description provided for @mapViewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Map view'**
+  String get mapViewButton;
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Centers map'**
+  String get mapTitle;
+
+  /// No description provided for @mapListView.
+  ///
+  /// In en, this message translates to:
+  /// **'List view'**
+  String get mapListView;
+
+  /// No description provided for @mapLocating.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get mapLocating;
+
+  /// No description provided for @mapLocationShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your approximate location is shown in blue.'**
+  String get mapLocationShown;
+
+  /// No description provided for @mapLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was not given, so your position isn\'t shown. You can still browse all centers on the map.'**
+  String get mapLocationDenied;
+
+  /// No description provided for @mapLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is unavailable right now, so your position isn\'t shown. You can still browse all centers on the map.'**
+  String get mapLocationUnavailable;
+
+  /// No description provided for @mapYourLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location'**
+  String get mapYourLocation;
+
+  /// No description provided for @mapGoToMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my location'**
+  String get mapGoToMyLocation;
+
+  /// No description provided for @mapShowAllCenters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all centers'**
+  String get mapShowAllCenters;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get mapZoomOut;
+
+  /// No description provided for @mapViewCenterDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View center details'**
+  String get mapViewCenterDetails;
+
+  /// No description provided for @mapCloseCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get mapCloseCard;
+
+  /// No description provided for @mapCenterMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {area}. Tap for details'**
+  String mapCenterMarker(String name, String area);
+
+  /// No description provided for @mapDemoLocationsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo map positions are fictional and approximate.'**
+  String get mapDemoLocationsNote;
+
+  /// No description provided for @mapAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get mapAttribution;
 }
 
 class _AppLocalizationsDelegate

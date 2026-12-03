@@ -406,5 +406,22 @@
   "perfShowTable": "عرض كجدول",
   "perfShowChart": "عرض كرسم بياني",
   "perfMonth": "الشهر",
-  "myGarage": "مرآبي"
+  "myGarage": "مرآبي",
+  "mapViewButton": "عرض الخريطة",
+  "mapTitle": "خريطة المراكز",
+  "mapListView": "عرض القائمة",
+  "mapLocating": "جارٍ تحديد موقعك…",
+  "mapLocationShown": "يظهر موقعك التقريبي باللون الأزرق.",
+  "mapLocationDenied": "لم يتم منح إذن الموقع، لذلك لا يظهر موقعك. ما زال بإمكانك تصفّح جميع المراكز على الخريطة.",
+  "mapLocationUnavailable": "موقعك غير متاح حاليًا، لذلك لا يظهر على الخريطة. ما زال بإمكانك تصفّح جميع المراكز على الخريطة.",
+  "mapYourLocation": "موقعك",
+  "mapGoToMyLocation": "الانتقال إلى موقعي",
+  "mapShowAllCenters": "عرض كل المراكز",
+  "mapZoomIn": "تكبير",
+  "mapZoomOut": "تصغير",
+  "mapViewCenterDetails": "عرض تفاصيل المركز",
+  "mapCloseCard": "إغلاق",
+  "mapCenterMarker": "{name}، {area}. اضغط لعرض التفاصيل",
+  "mapDemoLocationsNote": "مواقع الخريطة في العرض التجريبي وهمية وتقريبية.",
+  "mapAttribution": "© مساهمو OpenStreetMap"
 }

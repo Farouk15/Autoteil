@@ -1370,4 +1370,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myGarage => 'مرآبي';
+
+  @override
+  String get mapViewButton => 'عرض الخريطة';
+
+  @override
+  String get mapTitle => 'خريطة المراكز';
+
+  @override
+  String get mapListView => 'عرض القائمة';
+
+  @override
+  String get mapLocating => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get mapLocationShown => 'يظهر موقعك التقريبي باللون الأزرق.';
+
+  @override
+  String get mapLocationDenied =>
+      'لم يتم منح إذن الموقع، لذلك لا يظهر موقعك. ما زال بإمكانك تصفّح جميع المراكز على الخريطة.';
+
+  @override
+  String get mapLocationUnavailable =>
+      'موقعك غير متاح حاليًا، لذلك لا يظهر على الخريطة. ما زال بإمكانك تصفّح جميع المراكز على الخريطة.';
+
+  @override
+  String get mapYourLocation => 'موقعك';
+
+  @override
+  String get mapGoToMyLocation => 'الانتقال إلى موقعي';
+
+  @override
+  String get mapShowAllCenters => 'عرض كل المراكز';
+
+  @override
+  String get mapZoomIn => 'تكبير';
+
+  @override
+  String get mapZoomOut => 'تصغير';
+
+  @override
+  String get mapViewCenterDetails => 'عرض تفاصيل المركز';
+
+  @override
+  String get mapCloseCard => 'إغلاق';
+
+  @override
+  String mapCenterMarker(String name, String area) {
+    return '$name، $area. اضغط لعرض التفاصيل';
+  }
+
+  @override
+  String get mapDemoLocationsNote =>
+      'مواقع الخريطة في العرض التجريبي وهمية وتقريبية.';
+
+  @override
+  String get mapAttribution => '© مساهمو OpenStreetMap';
 }

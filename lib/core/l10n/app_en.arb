@@ -455,5 +455,28 @@
   "perfShowTable": "Show as table",
   "perfShowChart": "Show as chart",
   "perfMonth": "Month",
-  "myGarage": "My Garage"
+  "myGarage": "My Garage",
+  "mapViewButton": "Map view",
+  "mapTitle": "Centers map",
+  "mapListView": "List view",
+  "mapLocating": "Finding your location…",
+  "mapLocationShown": "Your approximate location is shown in blue.",
+  "mapLocationDenied": "Location permission was not given, so your position isn't shown. You can still browse all centers on the map.",
+  "mapLocationUnavailable": "Your location is unavailable right now, so your position isn't shown. You can still browse all centers on the map.",
+  "mapYourLocation": "Your location",
+  "mapGoToMyLocation": "Go to my location",
+  "mapShowAllCenters": "Show all centers",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out",
+  "mapViewCenterDetails": "View center details",
+  "mapCloseCard": "Close",
+  "mapCenterMarker": "{name}, {area}. Tap for details",
+  "@mapCenterMarker": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "area": {"type": "String"}
+    }
+  },
+  "mapDemoLocationsNote": "Demo map positions are fictional and approximate.",
+  "mapAttribution": "© OpenStreetMap contributors"
 }

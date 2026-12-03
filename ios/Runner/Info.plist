@@ -6,6 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>AutoTeil shows your position on the service centers map. It is not stored or shared.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Autoteil</string>
 	<key>CFBundleExecutable</key>

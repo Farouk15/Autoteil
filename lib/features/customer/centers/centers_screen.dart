@@ -11,9 +11,10 @@ import '../../../demo/models/demo_business.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'center_detail_screen.dart';
+import 'centers_map_screen.dart';
 
-/// Browse, search and filter fictional service centers. List presentation
-/// by area only — no map or distances (DEMO_SCOPE.md §4.4).
+/// Browse, search and filter fictional service centers, with a separate
+/// OpenStreetMap view ("Map view"). No distances (DEMO_SCOPE.md §4.4).
 class CentersScreen extends StatefulWidget {
   const CentersScreen({super.key});
 
@@ -97,18 +98,30 @@ class _CentersScreenState extends State<CentersScreen> {
               ),
             ],
           ),
-          if (hasFilters)
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: TextButton(
-                onPressed: () => setState(() {
-                  _filterGeneration++;
-                  _make = null;
-                  _specialty = null;
-                }),
-                child: Text(l10n.clearFilters),
+          const SizedBox(height: AppSpacing.sm),
+          // Wraps "Clear filters" to its own line when space is short.
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.xs,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => openCentersMap(context),
+                icon: const Icon(Icons.map_outlined),
+                label: Text(l10n.mapViewButton),
               ),
-            ),
+              if (hasFilters)
+                TextButton(
+                  onPressed: () => setState(() {
+                    _filterGeneration++;
+                    _make = null;
+                    _specialty = null;
+                  }),
+                  child: Text(l10n.clearFilters),
+                ),
+            ],
+          ),
           const SizedBox(height: AppSpacing.md),
           if (centers.isEmpty)
             EmptyState(

@@ -186,6 +186,7 @@ DemoSeed buildDemoSeed(DateTime today) {
       invoicePrefix: 'APX',
       supportedMakes: ['BMW', 'Mercedes-Benz', 'Audi', 'Volkswagen'],
       specialties: [germanCars, brakes, diagnostics],
+      location: GeoPoint(30.0262, 31.4705), // fictional, New Cairo
     ),
     const DemoBusiness(
       id: DemoIds.nile,
@@ -198,6 +199,7 @@ DemoSeed buildDemoSeed(DateTime today) {
       invoicePrefix: 'NMW',
       supportedMakes: ['Hyundai', 'Kia', 'Toyota', 'Nissan'],
       specialties: [suspension, generalMaintenance],
+      location: GeoPoint(30.0561, 31.3402), // fictional, Nasr City
     ),
     const DemoBusiness(
       id: DemoIds.prime,
@@ -210,6 +212,7 @@ DemoSeed buildDemoSeed(DateTime today) {
       invoicePrefix: 'PRG',
       supportedMakes: ['Toyota', 'Hyundai', 'BMW', 'Chevrolet'],
       specialties: [airConditioning, electrical, generalMaintenance],
+      location: GeoPoint(30.0408, 30.9822), // fictional, Sheikh Zayed
     ),
     const DemoBusiness(
       id: DemoIds.autoHub,
