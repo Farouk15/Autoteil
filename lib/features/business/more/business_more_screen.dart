@@ -4,7 +4,6 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../demo/models/demo_business.dart';
 import '../../settings/settings_screen.dart';
-import '../reports/reports_screen.dart';
 import '../services/services_screen.dart';
 import '../shared/business_labels.dart';
 import '../../../core/widgets/glass_card.dart';
@@ -49,18 +48,6 @@ class BusinessMoreScreen extends StatelessWidget {
                   ),
                   const Divider(),
                 ],
-                ListTile(
-                  leading: const Icon(Icons.bar_chart_outlined),
-                  title: Text(l10n.navReports),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _push(
-                    context,
-                    ReportsScreen(
-                      businessId: isCenter ? serviceCenterId : partsStoreId,
-                    ),
-                  ),
-                ),
-                const Divider(),
                 ListTile(
                   leading: const Icon(Icons.settings_outlined),
                   title: Text(l10n.navSettings),

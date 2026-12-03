@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import '../../app/role_exit_guard.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import 'centers/centers_screen.dart';
-import 'garage/garage_screen.dart';
 import 'home/customer_home_screen.dart';
 import 'parts/parts_screen.dart';
 import 'profile/customer_profile_screen.dart';
 
 /// Car-owner experience with bottom navigation
-/// (Home, Garage, Centers, Parts, Profile — DEMO_IMPLEMENTATION.md §5).
+/// (Home, Centers, Parts, Profile — DEMO_IMPLEMENTATION.md §5). The garage
+/// opens from the Home "My Garage" button.
 class CustomerShell extends StatefulWidget {
   const CustomerShell({super.key});
 
@@ -28,7 +28,6 @@ class _CustomerShellState extends State<CustomerShell> {
       CustomerHomeScreen(
         onOpenTab: (tab) => setState(() => _index = tab.index),
       ),
-      const GarageScreen(),
       const CentersScreen(),
       const PartsScreen(),
       const CustomerProfileScreen(),
@@ -44,11 +43,6 @@ class _CustomerShellState extends State<CustomerShell> {
               icon: const Icon(Icons.home_outlined),
               selectedIcon: const Icon(Icons.home),
               label: l10n.navHome,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.garage_outlined),
-              selectedIcon: const Icon(Icons.garage),
-              label: l10n.navGarage,
             ),
             NavigationDestination(
               icon: const Icon(Icons.build_outlined),

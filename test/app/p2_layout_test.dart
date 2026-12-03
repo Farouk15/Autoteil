@@ -13,7 +13,6 @@ import 'package:autoteil/features/customer/parts/part_detail_screen.dart';
 import 'package:autoteil/features/customer/parts/parts_filter_sheet.dart';
 import 'package:autoteil/features/customer/parts/store_detail_screen.dart';
 import 'package:autoteil/features/customer/shared/contact_sheet.dart';
-import 'package:autoteil/features/customer/shared/vehicle_switcher.dart';
 import 'package:autoteil/demo/logic/discovery_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,7 +83,6 @@ void main() {
         'mileage sheet',
         (c) => showMileageSheet(c, data.vehicleById(DemoIds.bmw)!),
       );
-      await sheet('vehicle switcher', showVehicleSwitcher);
       await sheet(
         'contact sheet',
         (c) => showContactSheet(

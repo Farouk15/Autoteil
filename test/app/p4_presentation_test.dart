@@ -72,7 +72,12 @@ Future<void> _visitAllRoles(WidgetTester tester, String label) async {
   for (var role = 0; role < _roles.length; role++) {
     await _enterRole(tester, role);
     final count = _destinations().evaluate().length;
-    expect(count, 5, reason: '${_roles[role]} destinations ($label)');
+    // Car owner: Home, Centers, Parts, Profile; businesses have five.
+    expect(
+      count,
+      role == 0 ? 4 : 5,
+      reason: '${_roles[role]} destinations ($label)',
+    );
     for (var i = 0; i < count; i++) {
       await tester.tap(_destinations().at(i));
       await tester.pumpAndSettle();

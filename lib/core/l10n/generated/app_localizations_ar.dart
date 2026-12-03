@@ -72,9 +72,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navHome => 'الرئيسية';
 
   @override
-  String get navGarage => 'الجراج';
-
-  @override
   String get navCenters => 'المراكز';
 
   @override
@@ -322,9 +319,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get grossSalesNote =>
       'إجمالي المبيعات هو مجموع الفواتير قبل أي تكاليف — وليس ربحًا.';
-
-  @override
-  String get salesTrendTitle => 'إجمالي المبيعات — آخر ٦ أشهر';
 
   @override
   String get lowStockAlerts => 'تنبيهات المخزون المنخفض';
@@ -934,9 +928,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shortcutHistory => 'سجل الخدمة';
 
   @override
-  String get switchVehicle => 'تبديل السيارة';
-
-  @override
   String get notificationsTitle => 'الإشعارات';
 
   @override
@@ -1305,4 +1296,78 @@ class AppLocalizationsAr extends AppLocalizations {
   String compatibleWith(String vehicles) {
     return 'متوافق مع: $vehicles';
   }
+
+  @override
+  String get perfTitle => 'إجمالي المبيعات وإجمالي الربح';
+
+  @override
+  String get perfPrev30 => 'الـ 30 يومًا السابقة';
+
+  @override
+  String get perfPrev90 => 'الـ 90 يومًا السابقة';
+
+  @override
+  String get perfPrevYear => 'الفترة نفسها من العام الماضي';
+
+  @override
+  String perfVs(String period) {
+    return 'مقارنةً بـ$period';
+  }
+
+  @override
+  String perfUp(String percent) {
+    return 'ارتفاع $percent';
+  }
+
+  @override
+  String perfDown(String percent) {
+    return 'انخفاض $percent';
+  }
+
+  @override
+  String get perfNoChange => 'بدون تغيير';
+
+  @override
+  String get perfNoBaseline => 'لا توجد بيانات سابقة';
+
+  @override
+  String perfSummaryUp(String percent, String period) {
+    return 'ارتفع إجمالي المبيعات بنسبة $percent مقارنةً بـ$period.';
+  }
+
+  @override
+  String perfSummaryDown(String percent, String period) {
+    return 'انخفض إجمالي المبيعات بنسبة $percent مقارنةً بـ$period.';
+  }
+
+  @override
+  String perfSummaryFlat(String period) {
+    return 'لم يتغير إجمالي المبيعات مقارنةً بـ$period.';
+  }
+
+  @override
+  String perfSummaryNoBaseline(String period) {
+    return 'لم تُسجَّل مبيعات في $period، لذا لا توجد مقارنة بعد.';
+  }
+
+  @override
+  String get perfChartTitle => 'آخر 6 أشهر';
+
+  @override
+  String get perfPrevMonth => 'الشهر السابق';
+
+  @override
+  String get perfNoSalesPrevMonth => 'لا توجد مبيعات في الشهر السابق';
+
+  @override
+  String get perfShowTable => 'عرض كجدول';
+
+  @override
+  String get perfShowChart => 'عرض كرسم بياني';
+
+  @override
+  String get perfMonth => 'الشهر';
+
+  @override
+  String get myGarage => 'مرآبي';
 }

@@ -20,7 +20,14 @@ void openVehicle(BuildContext context, String vehicleId) {
   );
 }
 
-/// Car owner's garage: all vehicles, the selected one marked.
+/// Opens the garage from the Home "My Garage" button.
+void openGarage(BuildContext context) {
+  Navigator.of(context)
+      .push(MaterialPageRoute<void>(builder: (_) => const GarageScreen()));
+}
+
+/// Car owner's garage: all vehicles, the selected one marked. Opened from
+/// Home; tap a vehicle to view, edit or set it as the selected vehicle.
 class GarageScreen extends StatelessWidget {
   const GarageScreen({super.key});
 
@@ -31,11 +38,7 @@ class GarageScreen extends StatelessWidget {
     final vehicles = data.vehiclesOfOwner(data.carOwner.id);
 
     return Scaffold(
-      // Root tab: no back arrow; "Switch demo role" returns to the selector.
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: Text(l10n.navGarage),
-      ),
+      appBar: AppBar(title: Text(l10n.myGarage)),
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
         onPressed: () => Navigator.of(context).push(

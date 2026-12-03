@@ -206,12 +206,6 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get navHome;
 
-  /// No description provided for @navGarage.
-  ///
-  /// In en, this message translates to:
-  /// **'Garage'**
-  String get navGarage;
-
   /// No description provided for @navCenters.
   ///
   /// In en, this message translates to:
@@ -661,12 +655,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gross sales are invoice totals before any costs — not profit.'**
   String get grossSalesNote;
-
-  /// No description provided for @salesTrendTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Gross sales — last 6 months'**
-  String get salesTrendTitle;
 
   /// No description provided for @lowStockAlerts.
   ///
@@ -1736,12 +1724,6 @@ abstract class AppLocalizations {
   /// **'Service history'**
   String get shortcutHistory;
 
-  /// No description provided for @switchVehicle.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch vehicle'**
-  String get switchVehicle;
-
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -2335,6 +2317,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compatible with: {vehicles}'**
   String compatibleWith(String vehicles);
+
+  /// No description provided for @perfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross sales & gross profit'**
+  String get perfTitle;
+
+  /// No description provided for @perfPrev30.
+  ///
+  /// In en, this message translates to:
+  /// **'the previous 30 days'**
+  String get perfPrev30;
+
+  /// No description provided for @perfPrev90.
+  ///
+  /// In en, this message translates to:
+  /// **'the previous 90 days'**
+  String get perfPrev90;
+
+  /// No description provided for @perfPrevYear.
+  ///
+  /// In en, this message translates to:
+  /// **'the same period last year'**
+  String get perfPrevYear;
+
+  /// No description provided for @perfVs.
+  ///
+  /// In en, this message translates to:
+  /// **'vs {period}'**
+  String perfVs(String period);
+
+  /// No description provided for @perfUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Up {percent}'**
+  String perfUp(String percent);
+
+  /// No description provided for @perfDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down {percent}'**
+  String perfDown(String percent);
+
+  /// No description provided for @perfNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get perfNoChange;
+
+  /// No description provided for @perfNoBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier data'**
+  String get perfNoBaseline;
+
+  /// No description provided for @perfSummaryUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross sales are up {percent} compared with {period}.'**
+  String perfSummaryUp(String percent, String period);
+
+  /// No description provided for @perfSummaryDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross sales are down {percent} compared with {period}.'**
+  String perfSummaryDown(String percent, String period);
+
+  /// No description provided for @perfSummaryFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross sales are unchanged compared with {period}.'**
+  String perfSummaryFlat(String period);
+
+  /// No description provided for @perfSummaryNoBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales were recorded in {period}, so there is nothing to compare yet.'**
+  String perfSummaryNoBaseline(String period);
+
+  /// No description provided for @perfChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get perfChartTitle;
+
+  /// No description provided for @perfPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'the previous month'**
+  String get perfPrevMonth;
+
+  /// No description provided for @perfNoSalesPrevMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales in the previous month'**
+  String get perfNoSalesPrevMonth;
+
+  /// No description provided for @perfShowTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as table'**
+  String get perfShowTable;
+
+  /// No description provided for @perfShowChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Show as chart'**
+  String get perfShowChart;
+
+  /// No description provided for @perfMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get perfMonth;
+
+  /// No description provided for @myGarage.
+  ///
+  /// In en, this message translates to:
+  /// **'My Garage'**
+  String get myGarage;
 }
 
 class _AppLocalizationsDelegate

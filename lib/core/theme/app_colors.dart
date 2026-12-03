@@ -69,6 +69,13 @@ abstract final class AppPalette {
   static const lightActiveIndicator = Color(0x24D41475); // hotPinkDeep, 14%
   static const darkActiveIndicator = Color(0x33FF2D8D); // hotPink, 20%
 
+  // Chart series (dashboard gross sales vs gross profit). Validated per mode
+  // against the pink series for colour-vision deficiency (OKLab ΔE ≥ 8
+  // under deutan, protan and tritan simulation) and ≥ 3:1 against the card
+  // surface. The neutral is quieter than the pink so sales stay the lead.
+  static const lightChartNeutral = Color(0xFF3F454C);
+  static const darkChartNeutral = Color(0xFF7A8088);
+
   static const productImageBackground = white; // bg.product.image
 
   // Alpha masks (not visible colours) for fades.
@@ -106,6 +113,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     required this.glassEdgeHighlight,
     required this.glassSheen,
     required this.ambientGlowSecondary,
+    required this.chartPrimary,
+    required this.chartSecondary,
   });
 
   final Color canvas;
@@ -165,6 +174,12 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
   /// Second (red, bottom-start) ambient glow behind page content.
   final Color ambientGlowSecondary;
 
+  /// Main chart series (pink). Marks only, never text.
+  final Color chartPrimary;
+
+  /// Secondary chart series (quiet neutral). Marks only, never text.
+  final Color chartSecondary;
+
   static const light = AutoTeilColors(
     canvas: AppPalette.lightCanvas,
     surface: AppPalette.white,
@@ -192,6 +207,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     glassEdgeHighlight: AppPalette.lightGlassEdgeHighlight,
     glassSheen: AppPalette.lightGlassSheen,
     ambientGlowSecondary: AppPalette.lightAmbientGlowPink,
+    chartPrimary: AppPalette.hotPinkDeep,
+    chartSecondary: AppPalette.lightChartNeutral,
   );
 
   static const dark = AutoTeilColors(
@@ -225,6 +242,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     glassEdgeHighlight: AppPalette.darkGlassEdgeHighlight,
     glassSheen: AppPalette.darkGlassSheen,
     ambientGlowSecondary: AppPalette.darkAmbientGlowRed,
+    chartPrimary: AppPalette.hotPink,
+    chartSecondary: AppPalette.darkChartNeutral,
   );
 
   static const _fillGradient = LinearGradient(
@@ -270,6 +289,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     Color? glassEdgeHighlight,
     Color? glassSheen,
     Color? ambientGlowSecondary,
+    Color? chartPrimary,
+    Color? chartSecondary,
   }) {
     return AutoTeilColors(
       canvas: canvas ?? this.canvas,
@@ -300,6 +321,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
       glassEdgeHighlight: glassEdgeHighlight ?? this.glassEdgeHighlight,
       glassSheen: glassSheen ?? this.glassSheen,
       ambientGlowSecondary: ambientGlowSecondary ?? this.ambientGlowSecondary,
+      chartPrimary: chartPrimary ?? this.chartPrimary,
+      chartSecondary: chartSecondary ?? this.chartSecondary,
     );
   }
 
@@ -361,6 +384,8 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
         other.ambientGlowSecondary,
         t,
       )!,
+      chartPrimary: Color.lerp(chartPrimary, other.chartPrimary, t)!,
+      chartSecondary: Color.lerp(chartSecondary, other.chartSecondary, t)!,
     );
   }
 }

@@ -72,9 +72,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHome => 'Home';
 
   @override
-  String get navGarage => 'Garage';
-
-  @override
   String get navCenters => 'Centers';
 
   @override
@@ -319,9 +316,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get grossSalesNote =>
       'Gross sales are invoice totals before any costs — not profit.';
-
-  @override
-  String get salesTrendTitle => 'Gross sales — last 6 months';
 
   @override
   String get lowStockAlerts => 'Low-stock alerts';
@@ -921,9 +915,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutHistory => 'Service history';
 
   @override
-  String get switchVehicle => 'Switch vehicle';
-
-  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -1287,4 +1278,78 @@ class AppLocalizationsEn extends AppLocalizations {
   String compatibleWith(String vehicles) {
     return 'Compatible with: $vehicles';
   }
+
+  @override
+  String get perfTitle => 'Gross sales & gross profit';
+
+  @override
+  String get perfPrev30 => 'the previous 30 days';
+
+  @override
+  String get perfPrev90 => 'the previous 90 days';
+
+  @override
+  String get perfPrevYear => 'the same period last year';
+
+  @override
+  String perfVs(String period) {
+    return 'vs $period';
+  }
+
+  @override
+  String perfUp(String percent) {
+    return 'Up $percent';
+  }
+
+  @override
+  String perfDown(String percent) {
+    return 'Down $percent';
+  }
+
+  @override
+  String get perfNoChange => 'No change';
+
+  @override
+  String get perfNoBaseline => 'No earlier data';
+
+  @override
+  String perfSummaryUp(String percent, String period) {
+    return 'Gross sales are up $percent compared with $period.';
+  }
+
+  @override
+  String perfSummaryDown(String percent, String period) {
+    return 'Gross sales are down $percent compared with $period.';
+  }
+
+  @override
+  String perfSummaryFlat(String period) {
+    return 'Gross sales are unchanged compared with $period.';
+  }
+
+  @override
+  String perfSummaryNoBaseline(String period) {
+    return 'No sales were recorded in $period, so there is nothing to compare yet.';
+  }
+
+  @override
+  String get perfChartTitle => 'Last 6 months';
+
+  @override
+  String get perfPrevMonth => 'the previous month';
+
+  @override
+  String get perfNoSalesPrevMonth => 'No sales in the previous month';
+
+  @override
+  String get perfShowTable => 'Show as table';
+
+  @override
+  String get perfShowChart => 'Show as chart';
+
+  @override
+  String get perfMonth => 'Month';
+
+  @override
+  String get myGarage => 'My Garage';
 }

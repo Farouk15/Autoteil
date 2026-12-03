@@ -17,11 +17,10 @@ import '../garage/garage_screen.dart';
 import '../maintenance/maintenance_screen.dart';
 import '../maintenance/maintenance_widgets.dart';
 import '../notifications/notifications_screen.dart';
-import '../shared/vehicle_switcher.dart';
 import '../../../core/widgets/glass_card.dart';
 
-/// Customer tabs reachable from Home shortcuts.
-enum CustomerTab { home, garage, centers, parts, profile }
+/// Customer bottom-navigation tabs, in order (Garage opens from Home).
+enum CustomerTab { home, centers, parts, profile }
 
 /// Car-owner home (DEMO_SCOPE.md §4.1): selected vehicle, vehicle count,
 /// spending, maintenance needing attention, shortcuts and notifications.
@@ -82,21 +81,20 @@ class CustomerHomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(l10n.vehicleCount(vehicles.length), style: text.bodyMedium),
-          SectionHeader(
-            l10n.selectedVehicle,
-            trailing: vehicles.length > 1
-                ? TextButton.icon(
-                    onPressed: () => showVehicleSwitcher(context),
-                    icon: const Icon(Icons.swap_horiz),
-                    label: Text(l10n.switchVehicle),
-                  )
-                : null,
-          ),
+          SectionHeader(l10n.selectedVehicle),
           if (selected != null)
             _VehicleSummaryCard(
               vehicle: selected,
               onTap: () => openVehicle(context, selected.id),
             ),
+          const SizedBox(height: AppSpacing.md),
+          // The garage (view, add, edit and select vehicles) opens from here;
+          // it is no longer a bottom-navigation tab.
+          FilledButton.icon(
+            onPressed: () => openGarage(context),
+            icon: const Icon(Icons.garage_outlined),
+            label: Text(l10n.myGarage),
+          ),
           const SizedBox(height: AppSpacing.lg),
           MetricGrid(
             children: [
@@ -180,11 +178,6 @@ class _Shortcuts extends StatelessWidget {
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
       children: [
-        item(
-          Icons.garage_outlined,
-          l10n.navGarage,
-          () => onOpenTab(CustomerTab.garage),
-        ),
         item(
           Icons.build_outlined,
           l10n.navCenters,

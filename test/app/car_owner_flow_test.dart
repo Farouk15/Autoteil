@@ -90,10 +90,18 @@ void main() {
     expect(find.byTooltip('No unread notifications'), findsOneWidget);
   });
 
-  testWidgets('switching vehicle updates home', (tester) async {
+  testWidgets('switching vehicle in My Garage updates home', (tester) async {
     final harness = await _enterCarOwner(tester);
-    await _tap(tester, find.widgetWithText(TextButton, 'Switch vehicle'));
-    await _tapText(tester, 'Hyundai Elantra · 2021');
+    expect(find.text('Switch vehicle'), findsNothing);
+    await _tap(tester, find.widgetWithText(FilledButton, 'My Garage'));
+    expect(find.widgetWithText(AppBar, 'My Garage'), findsOneWidget);
+    await _tapText(tester, 'Hyundai Elantra');
+    await _tap(
+      tester,
+      find.widgetWithText(OutlinedButton, 'Set as selected vehicle'),
+    );
+    await _back(tester); // vehicle detail
+    await _back(tester); // garage
 
     expect(harness.demo.data.selectedVehicleId, DemoIds.elantra);
     expect(find.text('Hyundai Elantra'), findsOneWidget);
@@ -102,8 +110,17 @@ void main() {
 
   testWidgets('home shortcuts open tabs and history', (tester) async {
     await _enterCarOwner(tester);
-    await _tap(tester, find.widgetWithText(SurfaceCard, 'Garage'));
-    expect(find.widgetWithText(FloatingActionButton, 'Add vehicle'), findsOne);
+    // Garage is no longer a tab or a shortcut; it opens from My Garage.
+    expect(
+      find.descendant(
+        of: find.byType(NavigationBar),
+        matching: find.text('Garage'),
+      ),
+      findsNothing,
+    );
+    expect(find.widgetWithText(SurfaceCard, 'Garage'), findsNothing);
+    await _tap(tester, find.widgetWithText(SurfaceCard, 'Centers'));
+    expect(find.widgetWithText(AppBar, 'Centers'), findsOneWidget);
 
     await _tapNav(tester, 'Home');
     await _tap(tester, find.text('Service history'));
@@ -113,7 +130,8 @@ void main() {
   testWidgets('garage: add, edit, select and update mileage', (tester) async {
     final harness = await _enterCarOwner(tester);
     final data = harness.demo.data;
-    await _tapNav(tester, 'Garage');
+    await _tap(tester, find.widgetWithText(FilledButton, 'My Garage'));
+    expect(find.byType(BackButton), findsOneWidget); // pushed, not a tab
 
     // Add.
     await _tap(

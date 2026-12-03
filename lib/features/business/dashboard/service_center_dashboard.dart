@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/widgets/bar_chart.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/metric_card.dart';
 import '../../../core/widgets/status_badge.dart';
@@ -17,6 +15,8 @@ import '../inventory/inventory_screen.dart';
 import '../invoices/invoice_preview.dart';
 import '../invoices/invoice_screens.dart';
 import '../shared/business_labels.dart';
+import '../reports/reports_screen.dart';
+import 'performance_section.dart';
 import '../../../core/widgets/glass_card.dart';
 
 /// Business dashboard for service centers and parts stores (a store shows
@@ -53,8 +53,6 @@ class _ServiceCenterDashboardScreenState
     final format = AppFormat.of(context);
     final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
-    final monthFormat = DateFormat.MMM(format.locale.toLanguageTag());
-    final monthly = BusinessMetrics.salesByMonth(invoices, now);
 
     return Scaffold(
       appBar: AppBar(
@@ -66,12 +64,7 @@ class _ServiceCenterDashboardScreenState
         children: [
           _BranchHeader(business: business),
           const SizedBox(height: AppSpacing.md),
-          FilledButton.icon(
-            onPressed: () =>
-                openCreateInvoice(context, businessId: business.id),
-            icon: const Icon(Icons.add),
-            label: Text(l10n.newDemoInvoice),
-          ),
+          _DashboardActions(businessId: business.id),
           const SizedBox(height: AppSpacing.lg),
           SegmentedButton<SalesPeriod>(
             showSelectedIcon: false,
@@ -92,14 +85,10 @@ class _ServiceCenterDashboardScreenState
             selected: {_period},
             onSelectionChanged: (s) => setState(() => _period = s.first),
           ),
-          const SizedBox(height: AppSpacing.md),
+          PerformanceSection(invoices: invoices, period: _period, now: now),
+          const SizedBox(height: AppSpacing.lg),
           MetricGrid(
             children: [
-              MetricCard(
-                label: l10n.metricGrossSales,
-                value: format.money(BusinessMetrics.grossSales(periodInvoices)),
-                icon: Icons.payments_outlined,
-              ),
               MetricCard(
                 label: l10n.metricInvoices,
                 value: AppFormat.integer(periodInvoices.length, format.locale),
@@ -128,21 +117,6 @@ class _ServiceCenterDashboardScreenState
                 highlight: lowStock.isEmpty ? colors.success : colors.warning,
               ),
             ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(l10n.grossSalesNote, style: text.bodySmall),
-          SectionHeader(l10n.salesTrendTitle),
-          SurfaceCard(
-            child: SimpleBarChart(
-              data: [
-                for (final m in monthly)
-                  BarDatum(
-                    label: monthFormat.format(m.month),
-                    value: m.total.piastres.toDouble(),
-                    valueLabel: format.money(m.total),
-                  ),
-              ],
-            ),
           ),
           SectionHeader(l10n.lowStockAlerts),
           if (lowStock.isEmpty)
@@ -191,6 +165,47 @@ class _ServiceCenterDashboardScreenState
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Primary dashboard actions: create an invoice and open Reports. Side by
+/// side when there is room, stacked full-width on phones.
+class _DashboardActions extends StatelessWidget {
+  const _DashboardActions({required this.businessId});
+
+  final String businessId;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final invoice = FilledButton.icon(
+      onPressed: () => openCreateInvoice(context, businessId: businessId),
+      icon: const Icon(Icons.add),
+      label: Text(l10n.newDemoInvoice),
+    );
+    final reports = OutlinedButton.icon(
+      onPressed: () => openReports(context, businessId: businessId),
+      icon: const Icon(Icons.bar_chart_outlined),
+      label: Text(l10n.navReports),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => constraints.maxWidth >= 420
+          ? Row(
+              children: [
+                Expanded(child: invoice),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: reports),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                invoice,
+                const SizedBox(height: AppSpacing.sm),
+                reports,
+              ],
+            ),
     );
   }
 }

@@ -248,8 +248,7 @@ void main() {
     final oil = data.productById('prd-autohub-oil')!.quantity;
 
     await _tapText(tester, 'Spare Parts Store');
-    await _tapNav(tester, 'More');
-    await _tapText(tester, 'Reports');
+    await _tap(tester, find.widgetWithText(OutlinedButton, 'Reports'));
     expect(find.text('Most frequent services'), findsNothing);
     expect(find.text('Service revenue'), findsNothing);
     expect(find.text('Top-selling parts'), findsOneWidget);

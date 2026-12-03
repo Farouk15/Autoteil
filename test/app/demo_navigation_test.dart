@@ -68,11 +68,9 @@ void main() {
     expect(find.text('Mariam Hassan'), findsOneWidget);
     expect(find.text('Coming in a later demo phase'), findsNothing);
 
+    // Reports opens from the dashboard shortcut, no longer from More.
     await _tapNav(tester, 'More');
-    final reports = tester.widget<ListTile>(
-      find.widgetWithText(ListTile, 'Reports'),
-    );
-    expect(reports.enabled, isTrue, reason: 'reports are delivered in P1');
+    expect(find.widgetWithText(ListTile, 'Reports'), findsNothing);
 
     await _tapText(tester, 'Settings');
     expect(find.text('Reset demo data'), findsOneWidget);
@@ -80,14 +78,13 @@ void main() {
     expect(find.text('Choose a demo experience'), findsOneWidget);
   });
 
-  testWidgets('parts store reports are available (P3)', (tester) async {
+  testWidgets('parts store More has no Reports entry', (tester) async {
     await pumpDemoApp(tester);
     await _tapText(tester, 'Spare Parts Store');
+    expect(find.widgetWithText(OutlinedButton, 'Reports'), findsOneWidget);
     await _tapNav(tester, 'More');
-    final reports = tester.widget<ListTile>(
-      find.widgetWithText(ListTile, 'Reports'),
-    );
-    expect(reports.enabled, isTrue);
+    expect(find.widgetWithText(ListTile, 'Reports'), findsNothing);
+    expect(find.widgetWithText(ListTile, 'Settings'), findsOneWidget);
   });
 
   testWidgets('system back on a role root asks before leaving', (tester) async {
@@ -233,7 +230,7 @@ void main() {
           matching: find.byType(NavigationDestination),
         );
         final count = destinations.evaluate().length;
-        expect(count, 5);
+        expect(count, role == 0 ? 4 : 5); // car owner has no Garage tab
         for (var i = 0; i < count; i++) {
           await tester.tap(destinations.at(i));
           await tester.pumpAndSettle();

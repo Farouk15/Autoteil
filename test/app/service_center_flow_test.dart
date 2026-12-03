@@ -62,6 +62,25 @@ Finder _metric(String label, String value) => find.byWidgetPredicate(
   (w) => w is Semantics && w.properties.label == '$label: $value',
 );
 
+/// Scrolls the (lazy) dashboard from the top until the metric is built.
+Future<void> _expectMetric(
+  WidgetTester tester,
+  String label,
+  String value,
+) async {
+  final page = find.byType(Scrollable).first;
+  await tester.fling(page, const Offset(0, 3000), 3000);
+  await tester.pumpAndSettle();
+  await tester.dragUntilVisible(
+    _metric(label, value),
+    page,
+    const Offset(0, -200),
+  );
+  expect(_metric(label, value), findsOneWidget);
+  await tester.fling(page, const Offset(0, 3000), 3000);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('presenter creates a mixed invoice end to end', (tester) async {
     final harness = await pumpDemoApp(tester);
@@ -71,8 +90,8 @@ void main() {
 
     await _tapText(tester, 'Service Center');
     // Seed: two invoices in the last 30 days (EGP 350 + EGP 2,880).
-    expect(_metric('Gross sales', 'EGP 3,230'), findsOneWidget);
-    expect(_metric('Invoices', '2'), findsOneWidget);
+    await _expectMetric(tester, 'Gross sales', 'EGP 3,230');
+    await _expectMetric(tester, 'Invoices', '2');
 
     await _createBmwInvoice(tester);
 
@@ -87,8 +106,8 @@ void main() {
     await _tap(tester, find.widgetWithText(FilledButton, 'Done'));
 
     // 9. Dashboard totals and recent list come from the saved invoice.
-    expect(_metric('Gross sales', 'EGP 8,930'), findsOneWidget);
-    expect(_metric('Invoices', '3'), findsOneWidget);
+    await _expectMetric(tester, 'Gross sales', 'EGP 8,930');
+    await _expectMetric(tester, 'Invoices', '3');
     await _tapNav(tester, 'Invoices');
     expect(find.textContaining('DEMO-APX-0007'), findsOneWidget);
 
@@ -341,8 +360,7 @@ void main() {
   testWidgets('reports show transparent gross profit on parts', (tester) async {
     await pumpDemoApp(tester);
     await _tapText(tester, 'Service Center');
-    await _tapNav(tester, 'More');
-    await _tapText(tester, 'Reports');
+    await _tap(tester, find.widgetWithText(OutlinedButton, 'Reports'));
 
     expect(find.text('Gross profit on parts'), findsWidgets);
     expect(find.text('EGP 3,630'), findsOneWidget);

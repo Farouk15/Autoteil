@@ -15,6 +15,15 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../../../core/widgets/glass_card.dart';
 
+/// Opens Reports from the dashboard shortcut (its only entry point).
+void openReports(BuildContext context, {required String businessId}) {
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => ReportsScreen(businessId: businessId),
+    ),
+  );
+}
+
 /// Small set of understandable demo reports (DEMO_SCOPE.md §5.6). No
 /// accounting and no net profit.
 class ReportsScreen extends StatelessWidget {
