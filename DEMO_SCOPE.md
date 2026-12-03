@@ -217,7 +217,7 @@ checkout, ordering, delivery, or payment processing.
     can be added without rewriting screens.
 -   RTL and LTR layout support for the demo screens that are delivered.
 -   Light and dark theme toggle if the existing theme system supports
-    it. Dark theme is the primary presentation theme.
+    it. Light theme is the default; dark is fully supported.
 -   Responsive behavior for supported phone sizes. Business dashboard
     layouts should adapt to wider screens if the current target includes
     tablet/web.

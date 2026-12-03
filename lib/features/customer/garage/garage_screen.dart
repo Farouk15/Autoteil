@@ -96,7 +96,7 @@ class VehicleCard extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(Icons.directions_car_filled, color: colors.accent, size: 32),
+          Icon(Icons.directions_car_filled, color: colors.emphasis, size: 32),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(

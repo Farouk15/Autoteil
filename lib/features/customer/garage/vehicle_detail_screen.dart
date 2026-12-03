@@ -61,7 +61,7 @@ class VehicleDetailScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.directions_car_filled, color: colors.accent),
+                    Icon(Icons.directions_car_filled, color: colors.emphasis),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(vehicle.displayName, style: text.titleLarge),

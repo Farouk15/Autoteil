@@ -24,7 +24,7 @@ class StatusBadge extends StatelessWidget {
     final colors = AutoTeilColors.of(context);
     final color = switch (tone) {
       StatusTone.neutral => colors.textSecondary,
-      StatusTone.info => colors.accent,
+      StatusTone.info => colors.info,
       StatusTone.success => colors.success,
       StatusTone.warning => colors.warning,
       StatusTone.error => colors.error,

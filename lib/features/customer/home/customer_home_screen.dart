@@ -168,7 +168,7 @@ class _Shortcuts extends StatelessWidget {
         onTap: onTap,
         child: Row(
           children: [
-            Icon(icon, color: AutoTeilColors.of(context).accent),
+            Icon(icon, color: AutoTeilColors.of(context).emphasis),
             const SizedBox(width: AppSpacing.sm),
             Expanded(child: Text(label)),
           ],
@@ -220,7 +220,7 @@ class _VehicleSummaryCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.directions_car_filled, color: colors.accent),
+              Icon(Icons.directions_car_filled, color: colors.emphasis),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Text(vehicle.displayName, style: text.titleLarge),

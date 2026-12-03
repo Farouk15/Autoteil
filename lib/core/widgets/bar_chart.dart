@@ -56,7 +56,7 @@ class SimpleBarChart extends StatelessWidget {
                             widthFactor: 0.7,
                             child: DecoratedBox(
                               decoration: BoxDecoration(
-                                color: colors.accent,
+                                color: colors.emphasis,
                                 borderRadius: const BorderRadius.vertical(
                                   top: Radius.circular(AppSpacing.xs),
                                 ),

@@ -111,10 +111,10 @@ class _RoleCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: colors.accent.withValues(alpha: 0.15),
+                color: colors.accent.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(AppRadii.control),
               ),
-              child: Icon(icon, color: colors.accent),
+              child: Icon(icon, color: colors.accentForeground),
             ),
             const SizedBox(width: AppSpacing.lg),
             Expanded(

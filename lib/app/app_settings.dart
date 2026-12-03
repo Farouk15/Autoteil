@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 /// Presentation preferences (language and theme). Not part of demo data, so
 /// "Reset demo data" keeps them.
 class AppSettingsController extends ChangeNotifier {
-  /// Dark is the primary presentation theme (DEMO_SCOPE.md §7).
+  /// Light is the default theme (AutoTeil brand colour system).
   AppSettingsController({
     this._locale = const Locale('en'),
-    this._themeMode = ThemeMode.dark,
+    this._themeMode = ThemeMode.light,
   });
 
   static const supportedLocales = [Locale('en'), Locale('ar')];

@@ -22,8 +22,8 @@ class InlineNotice extends StatelessWidget {
       StatusTone.warning => (colors.warning, Icons.warning_amber_rounded),
       StatusTone.error => (colors.error, Icons.error_outline),
       StatusTone.success => (colors.success, Icons.check_circle_outline),
-      StatusTone.info ||
-      StatusTone.neutral => (colors.accent, Icons.info_outline),
+      StatusTone.info => (colors.info, Icons.info_outline),
+      StatusTone.neutral => (colors.textSecondary, Icons.info_outline),
     };
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

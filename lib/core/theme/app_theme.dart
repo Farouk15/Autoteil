@@ -19,12 +19,19 @@ abstract final class AppTheme {
   ) {
     final scheme = ColorScheme(
       brightness: brightness,
+      // Racing Red is reserved for primary actions and active states; the
+      // neutral graphite/silver carries secondary emphasis.
       primary: c.accent,
       onPrimary: c.onAccent,
-      secondary: c.accent,
-      onSecondary: c.onAccent,
+      // Containers (e.g. CircleAvatar defaults) stay neutral, not red.
+      primaryContainer: c.surfaceNested,
+      onPrimaryContainer: c.emphasis,
+      secondary: c.emphasis,
+      onSecondary: c.canvas,
+      tertiary: c.info,
+      onTertiary: c.onAccent,
       error: c.error,
-      onError: c.onAccent,
+      onError: brightness == Brightness.dark ? c.canvas : c.onAccent,
       surface: c.surface,
       onSurface: c.textPrimary,
       onSurfaceVariant: c.textSecondary,
@@ -94,7 +101,7 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: c.accent,
+          foregroundColor: c.accentForeground,
           minimumSize: buttonSize,
           shape: controlShape,
         ),
@@ -123,15 +130,51 @@ abstract final class AppTheme {
           borderSide: BorderSide(color: c.error),
         ),
         hintStyle: TextStyle(color: c.textSecondary),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+          (states) => TextStyle(
+            color: states.contains(WidgetState.error)
+                ? c.error
+                : states.contains(WidgetState.focused)
+                ? c.accentForeground
+                : c.textSecondary,
+          ),
+        ),
       ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: c.accent,
+        linearTrackColor: c.surfaceNested,
+        circularTrackColor: Colors.transparent,
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: c.accent,
+        foregroundColor: c.onAccent,
+        elevation: 0,
+        highlightElevation: 0,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: c.surface,
+        surfaceTintColor: Colors.transparent,
+        modalBackgroundColor: c.surface,
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: c.surface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: c.surface,
+        selectedColor: c.accent.withValues(alpha: 0.14),
+        side: BorderSide(color: c.border),
+        checkmarkColor: c.accentForeground,
+      ),
+      iconTheme: IconThemeData(color: c.textPrimary),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.accent.withValues(alpha: 0.18),
+        indicatorColor: c.accent.withValues(alpha: 0.14),
         surfaceTintColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)
-                ? c.accent
+                ? c.accentForeground
                 : c.textSecondary,
           ),
         ),
@@ -149,8 +192,8 @@ abstract final class AppTheme {
       ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.accent.withValues(alpha: 0.18),
-        selectedIconTheme: IconThemeData(color: c.accent),
+        indicatorColor: c.accent.withValues(alpha: 0.14),
+        selectedIconTheme: IconThemeData(color: c.accentForeground),
         unselectedIconTheme: IconThemeData(color: c.textSecondary),
         selectedLabelTextStyle: TextStyle(
           color: c.textPrimary,

@@ -190,10 +190,15 @@ void main() {
     expect(direction, TextDirection.rtl);
   });
 
-  testWidgets('theme toggle switches between dark and light', (tester) async {
+  testWidgets('theme defaults to light and toggles to dark and back', (
+    tester,
+  ) async {
     await pumpDemoApp(tester);
     BuildContext ctx() => tester.element(find.text('Car Owner'));
 
+    expect(Theme.of(ctx()).brightness, Brightness.light);
+    await tester.tap(find.byTooltip('Dark'));
+    await tester.pumpAndSettle();
     expect(Theme.of(ctx()).brightness, Brightness.dark);
     await tester.tap(find.byTooltip('Light'));
     await tester.pumpAndSettle();

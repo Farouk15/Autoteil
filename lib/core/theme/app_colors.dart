@@ -1,34 +1,41 @@
 import 'package:flutter/material.dart';
 
 /// Raw colour tokens. Hex values live ONLY in this file (DESIGN.md §2).
+///
+/// Official AutoTeil palette — "German Racing × Premium Luxury".
 abstract final class AppPalette {
-  // Dark palette — reference-derived values from DESIGN.md §2.2.
-  static const darkCanvas = Color(0xFF101827); // bg.primary
-  static const darkSurface = Color(0xFF1E293B); // bg.surface
-  static const darkSurfaceNested = Color(0xFF162032); // bg.surface.nested
-  static const darkBorder = Color(0xFF334155); // border.subtle
-  static const darkTextPrimary = Color(0xFFF8FAFC); // text.primary
-  static const darkTextSecondary = Color(0xFF94A3B8); // text.secondary
-  static const darkSuccess = Color(0xFF22C55E); // semantic.success
-  static const darkWarning = Color(0xFFF59E0B); // semantic.warning
-  static const darkError = Color(0xFFEF4444); // semantic.error
+  // Brand palette.
+  static const graphiteBlack = Color(0xFF111315); // Primary brand colour
+  static const racingRed = Color(0xFFD71920); // Primary accent
+  static const offWhite = Color(0xFFF2F2F0); // Light background
+  static const darkGraphite = Color(0xFF25292E); // Dark surfaces/cards
+  static const metallicSilver = Color(0xFFA7ADB4); // Borders, secondary
+  static const white = Color(0xFFFFFFFF);
 
-  // Light palette — deliberate counterpart (DESIGN.md §2.3). Semantic colours
-  // are darkened so they keep readable contrast on white surfaces.
-  static const lightCanvas = Color(0xFFF5F7FB);
-  static const lightSurface = Color(0xFFFFFFFF);
-  static const lightSurfaceNested = Color(0xFFEEF2F7);
-  static const lightBorder = Color(0xFFD9E0EA);
-  static const lightTextPrimary = Color(0xFF0F172A);
-  static const lightTextSecondary = Color(0xFF475569);
-  static const lightSuccess = Color(0xFF15803D);
-  static const lightWarning = Color(0xFFB45309);
-  static const lightError = Color(0xFFDC2626);
+  // Semantic palette (brand values).
+  static const success = Color(0xFF16A36A);
+  static const warning = Color(0xFFE6A23C);
+  static const error = racingRed;
+  static const info = Color(0xFF3478C7);
 
-  // Shared.
-  static const accent = Color(0xFF2563EB); // accent.primary
-  static const onAccent = Color(0xFFFFFFFF);
-  static const productImageBackground = Color(0xFFFFFFFF); // bg.product.image
+  // Light mode — neutrals and text-safe semantic variants. The brand
+  // success/warning values fall below 4.5:1 on white, so light mode uses
+  // darker shades of the same hues for text and badges.
+  static const lightSurfaceNested = Color(0xFFEBEBE8);
+  static const lightBorder = Color(0xFFDCDEE0);
+  static const lightTextSecondary = Color(0xFF5F6670);
+  static const lightSuccess = Color(0xFF0F7A4F);
+  static const lightWarning = Color(0xFF9A5B0A);
+
+  // Dark mode — neutrals and text-safe variants. Racing Red reads at only
+  // ~2.8:1 as text on Dark Graphite, so red text/icons and error text use a
+  // lighter red; red fills (buttons) keep the exact brand value.
+  static const darkSurfaceNested = Color(0xFF1B1E22);
+  static const darkBorder = Color(0xFF363B41);
+  static const darkRedForeground = Color(0xFFFF5A5F);
+  static const darkInfo = Color(0xFF5B9BE0);
+
+  static const productImageBackground = white; // bg.product.image
 }
 
 /// Semantic colours exposed to widgets through the theme.
@@ -42,10 +49,13 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     required this.textPrimary,
     required this.textSecondary,
     required this.accent,
+    required this.accentForeground,
     required this.onAccent,
+    required this.emphasis,
     required this.success,
     required this.warning,
     required this.error,
+    required this.info,
     required this.productImageBackground,
   });
 
@@ -55,40 +65,56 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
   final Color border;
   final Color textPrimary;
   final Color textSecondary;
+
+  /// Racing Red fill: primary actions, selected/active states only.
   final Color accent;
+
+  /// Racing Red used as text or icon colour on the theme's surfaces.
+  final Color accentForeground;
   final Color onAccent;
+
+  /// Neutral brand emphasis (graphite / silver) for decorative icons, charts
+  /// and avatars — keeps red reserved for actions.
+  final Color emphasis;
   final Color success;
   final Color warning;
   final Color error;
+  final Color info;
   final Color productImageBackground;
 
-  static const dark = AutoTeilColors(
-    canvas: AppPalette.darkCanvas,
-    surface: AppPalette.darkSurface,
-    surfaceNested: AppPalette.darkSurfaceNested,
-    border: AppPalette.darkBorder,
-    textPrimary: AppPalette.darkTextPrimary,
-    textSecondary: AppPalette.darkTextSecondary,
-    accent: AppPalette.accent,
-    onAccent: AppPalette.onAccent,
-    success: AppPalette.darkSuccess,
-    warning: AppPalette.darkWarning,
-    error: AppPalette.darkError,
+  static const light = AutoTeilColors(
+    canvas: AppPalette.offWhite,
+    surface: AppPalette.white,
+    surfaceNested: AppPalette.lightSurfaceNested,
+    border: AppPalette.lightBorder,
+    textPrimary: AppPalette.graphiteBlack,
+    textSecondary: AppPalette.lightTextSecondary,
+    accent: AppPalette.racingRed,
+    accentForeground: AppPalette.racingRed,
+    onAccent: AppPalette.white,
+    emphasis: AppPalette.graphiteBlack,
+    success: AppPalette.lightSuccess,
+    warning: AppPalette.lightWarning,
+    error: AppPalette.error,
+    info: AppPalette.info,
     productImageBackground: AppPalette.productImageBackground,
   );
 
-  static const light = AutoTeilColors(
-    canvas: AppPalette.lightCanvas,
-    surface: AppPalette.lightSurface,
-    surfaceNested: AppPalette.lightSurfaceNested,
-    border: AppPalette.lightBorder,
-    textPrimary: AppPalette.lightTextPrimary,
-    textSecondary: AppPalette.lightTextSecondary,
-    accent: AppPalette.accent,
-    onAccent: AppPalette.onAccent,
-    success: AppPalette.lightSuccess,
-    warning: AppPalette.lightWarning,
-    error: AppPalette.lightError,
+  static const dark = AutoTeilColors(
+    canvas: AppPalette.graphiteBlack,
+    surface: AppPalette.darkGraphite,
+    surfaceNested: AppPalette.darkSurfaceNested,
+    border: AppPalette.darkBorder,
+    textPrimary: AppPalette.white,
+    textSecondary: AppPalette.metallicSilver,
+    accent: AppPalette.racingRed,
+    accentForeground: AppPalette.darkRedForeground,
+    onAccent: AppPalette.white,
+    emphasis: AppPalette.metallicSilver,
+    success: AppPalette.success,
+    warning: AppPalette.warning,
+    error: AppPalette.darkRedForeground,
+    info: AppPalette.darkInfo,
     productImageBackground: AppPalette.productImageBackground,
   );
 
@@ -104,10 +130,13 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     Color? textPrimary,
     Color? textSecondary,
     Color? accent,
+    Color? accentForeground,
     Color? onAccent,
+    Color? emphasis,
     Color? success,
     Color? warning,
     Color? error,
+    Color? info,
     Color? productImageBackground,
   }) {
     return AutoTeilColors(
@@ -118,10 +147,13 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
       textPrimary: textPrimary ?? this.textPrimary,
       textSecondary: textSecondary ?? this.textSecondary,
       accent: accent ?? this.accent,
+      accentForeground: accentForeground ?? this.accentForeground,
       onAccent: onAccent ?? this.onAccent,
+      emphasis: emphasis ?? this.emphasis,
       success: success ?? this.success,
       warning: warning ?? this.warning,
       error: error ?? this.error,
+      info: info ?? this.info,
       productImageBackground:
           productImageBackground ?? this.productImageBackground,
     );
@@ -138,10 +170,17 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
       textPrimary: Color.lerp(textPrimary, other.textPrimary, t)!,
       textSecondary: Color.lerp(textSecondary, other.textSecondary, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
+      accentForeground: Color.lerp(
+        accentForeground,
+        other.accentForeground,
+        t,
+      )!,
       onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      emphasis: Color.lerp(emphasis, other.emphasis, t)!,
       success: Color.lerp(success, other.success, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       error: Color.lerp(error, other.error, t)!,
+      info: Color.lerp(info, other.info, t)!,
       productImageBackground: Color.lerp(
         productImageBackground,
         other.productImageBackground,

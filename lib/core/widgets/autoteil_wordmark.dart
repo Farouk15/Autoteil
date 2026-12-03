@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Temporary text wordmark ("Auto" + blue "Teil") until the brand asset is
+/// Temporary text wordmark ("Auto" + Racing Red "Teil") until the brand asset is
 /// supplied. Always rendered left-to-right, also in Arabic.
 class AutoTeilWordmark extends StatelessWidget {
   const AutoTeilWordmark({super.key, this.fontSize = 22});
@@ -29,7 +29,7 @@ class AutoTeilWordmark extends StatelessWidget {
             const TextSpan(text: 'Auto'),
             TextSpan(
               text: 'Teil',
-              style: TextStyle(color: colors.accent),
+              style: TextStyle(color: colors.accentForeground),
             ),
           ],
         ),

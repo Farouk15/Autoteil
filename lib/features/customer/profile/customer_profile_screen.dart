@@ -32,8 +32,8 @@ class CustomerProfileScreen extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 24,
-                  backgroundColor: colors.accent.withValues(alpha: 0.18),
-                  child: Icon(Icons.person, color: colors.accent),
+                  backgroundColor: colors.surfaceNested,
+                  child: Icon(Icons.person, color: colors.emphasis),
                 ),
                 const SizedBox(width: AppSpacing.lg),
                 Expanded(

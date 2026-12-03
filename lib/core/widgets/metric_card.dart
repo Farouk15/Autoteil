@@ -38,7 +38,7 @@ class MetricCard extends StatelessWidget {
               Icon(
                 icon,
                 size: AppSizes.iconMd,
-                color: highlight ?? colors.accent,
+                color: highlight ?? colors.emphasis,
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(

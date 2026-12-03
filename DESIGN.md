@@ -29,8 +29,9 @@ empty/error/loading states.
 -   Product name: **AutoTeil** (reference file uses "Autoteil";
     normalize UI capitalization to AutoTeil unless brand owner decides
     otherwise).
--   Preserve the geometric blue "A" brand mark from the supplied
-    reference if the original asset is available.
+-   Brand colours follow the official palette in §2.2 (the blue
+    reference palette is superseded). Until a brand mark asset is
+    supplied, the text wordmark renders "Teil" in Racing Red.
 -   Primary font direction: Inter for Latin text. Select a high-quality
     Arabic typeface with equivalent legibility and weights (for example,
     Noto Sans Arabic); verify Arabic numerals and mixed-direction
@@ -38,30 +39,52 @@ empty/error/loading states.
 -   Do not use mockup customer/business names or sample financial
     figures as real data.
 
-### 2.2 Dark palette (reference-derived)
+### 2.2 Official brand palette
 
-  Token                 Value       Use
-  --------------------- ----------- --------------------------------------
-  `bg.primary`          `#101827`   Main dark canvas
-  `bg.surface`          `#1E293B`   Cards, navigation, panels
-  `bg.surface.nested`   `#162032`   Nested card areas
-  `accent.primary`      `#2563EB`   Main actions, active state, map pins
-  `text.primary`        `#F8FAFC`   Main text
-  `text.secondary`      `#94A3B8`   Secondary text
-  `semantic.success`    `#22C55E`   Healthy, paid, in-stock
-  `semantic.warning`    `#F59E0B`   Warning, low stock, ratings
-  `semantic.error`      `#EF4444`   Critical/due/failed
-  `border.subtle`       `#334155`   Card/input borders
-  `bg.product.image`    `#FFFFFF`   Product image backing
+Identity: **German Racing × Premium Luxury**: engineering, premium
+quality, trust and simplicity. It must not look like a racing game.
 
-### 2.3 Light theme
+  Name              Value       Use
+  ----------------- ----------- ------------------------------------------
+  Graphite Black    `#111315`   Primary brand colour; dark canvas; light text
+  Racing Red        `#D71920`   Primary accent (actions, active states)
+  Off White         `#F2F2F0`   Light-mode canvas
+  Dark Graphite     `#25292E`   Dark-mode cards, surfaces, navigation
+  Metallic Silver   `#A7ADB4`   Borders, secondary elements, dark secondary text
+  Success           `#16A36A`   Healthy, paid, in-stock
+  Warning           `#E6A23C`   Warning, upcoming maintenance, low stock
+  Error             `#D71920`   Critical/due/failed
+  Info              `#3478C7`   Informational states
 
-Create a deliberate light counterpart rather than simply inverting
-colors. Use a near-white neutral canvas, white elevated surfaces, dark
-readable text, subtle neutral borders, and retain blue as the primary
-accent. Semantic colors must meet contrast requirements in both themes.
-Exact light-theme hex values may be finalized by design implementation
-but must be centralized as tokens.
+Usage rules: reserve Racing Red for primary actions, active/selected
+states and important highlights, never ordinary descriptive text.
+Decorative icons, charts and avatars use the neutral `emphasis` token
+(graphite in light, silver in dark). Avoid gradients, glows and heavy
+shadows. All values live only in `lib/core/theme/app_colors.dart`.
+
+### 2.3 Light (default) and dark themes
+
+  Token              Light       Dark
+  ------------------ ----------- -----------
+  `canvas`           `#F2F2F0`   `#111315`
+  `surface`          `#FFFFFF`   `#25292E`
+  `surfaceNested`    `#EBEBE8`   `#1B1E22`
+  `border`           `#DCDEE0`   `#363B41`
+  `textPrimary`      `#111315`   `#FFFFFF`
+  `textSecondary`    `#5F6670`   `#A7ADB4`
+  `accent` (fill)    `#D71920`   `#D71920`
+  `accentForeground` `#D71920`   `#FF5A5F`
+  `emphasis`         `#111315`   `#A7ADB4`
+  `success`          `#0F7A4F`   `#16A36A`
+  `warning`          `#9A5B0A`   `#E6A23C`
+  `error`            `#D71920`   `#FF5A5F`
+  `info`             `#3478C7`   `#5B9BE0`
+
+Contrast adjustments (WCAG AA, 4.5:1 for text): brand Success/Warning
+are too light on white (3.2:1 / 2.2:1), so light mode uses darker shades
+of the same hues. Racing Red is 2.8:1 as text on Dark Graphite, so red
+text/icons and error text in dark mode use `#FF5A5F`; red fills keep the
+exact brand value (white on `#D71920` is 5.2:1).
 
 ### 2.4 Typography
 
@@ -278,7 +301,8 @@ guaranteed. Show server-confirmed results.
 ## 9. Visual reference adaptation
 
 The supplied design reference contains: - Dark navy canvas `#101827`,
-slate cards `#1E293B`, blue accent `#2563EB`. - Inter typography,
+slate cards `#1E293B`, blue accent `#2563EB` (colours superseded by the
+official palette in §2.2; layout language still applies). - Inter typography,
 compact rounded cards, clear KPI hierarchy. - Customer
 home/garage/maintenance/service-center/parts concepts. - Provider
 dashboard/inventory/invoice concepts.

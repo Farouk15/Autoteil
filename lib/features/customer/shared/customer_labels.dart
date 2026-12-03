@@ -24,7 +24,7 @@ class MaintenanceStatusBadge extends StatelessWidget {
       ),
       MaintenanceStatus.upcoming => (
         l10n.statusUpcoming,
-        StatusTone.info,
+        StatusTone.warning,
         Icons.schedule,
       ),
       MaintenanceStatus.due => (
