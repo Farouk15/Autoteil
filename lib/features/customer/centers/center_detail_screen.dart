@@ -11,6 +11,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../../business/shared/business_labels.dart';
 import '../shared/contact_sheet.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Service-center details: contact placeholder, hours, supported brands,
 /// specialties and services with indicative demo prices. No booking.
@@ -88,7 +89,7 @@ class CenterDetailScreen extends StatelessWidget {
           if (services.isEmpty)
             Text(l10n.noCenterServices, style: text.bodySmall)
           else ...[
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

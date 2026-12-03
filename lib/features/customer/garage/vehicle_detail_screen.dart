@@ -11,6 +11,7 @@ import '../../../demo/state/demo_controller.dart';
 import '../maintenance/maintenance_screen.dart';
 import 'mileage_sheet.dart';
 import 'vehicle_form_screen.dart';
+import '../../../core/widgets/glass_card.dart';
 
 class VehicleDetailScreen extends StatelessWidget {
   const VehicleDetailScreen({super.key, required this.vehicleId});
@@ -136,7 +137,7 @@ class VehicleDetailScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: AppSpacing.lg),
-          Card(
+          GlassCard(
             clipBehavior: Clip.antiAlias,
             child: ListTile(
               leading: const Icon(Icons.build_circle_outlined),

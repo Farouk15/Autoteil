@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
+import 'glass_border.dart';
 
 /// Builds light/dark [ThemeData] from the centralized tokens.
 abstract final class AppTheme {
@@ -73,13 +74,20 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
+      // Subtle glassmorphism: translucent fill, pink-edged hairline and a
+      // soft shadow (DESIGN.md §2.2).
       cardTheme: CardThemeData(
-        color: c.surface,
-        elevation: 0,
+        color: c.glassSurface,
+        surfaceTintColor: Colors.transparent,
+        shadowColor: c.glassShadow,
+        elevation: AppSizes.glassElevation,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
+        shape: GlassBorder(
+          borderColor: c.glassBorder,
+          edgeHighlight: c.glassEdgeHighlight,
+          sheen: c.glassSheen,
+          width: AppSizes.borderWidth,
           borderRadius: BorderRadius.circular(AppRadii.card),
-          side: BorderSide(color: c.border, width: AppSizes.borderWidth),
         ),
       ),
       dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
@@ -89,6 +97,20 @@ abstract final class AppTheme {
           foregroundColor: c.onAccent,
           minimumSize: buttonSize,
           shape: controlShape,
+          // Signature Racing Red → Hot Pink fill; disabled buttons keep the
+          // flat Material disabled colour.
+          backgroundBuilder: (context, states, child) {
+            if (states.contains(WidgetState.disabled)) {
+              return child ?? const SizedBox.shrink();
+            }
+            return DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: c.accentGradient,
+                borderRadius: BorderRadius.circular(AppRadii.control),
+              ),
+              child: child,
+            );
+          },
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -162,14 +184,14 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: c.surface,
-        selectedColor: c.accent.withValues(alpha: 0.14),
+        selectedColor: c.activeIndicator,
         side: BorderSide(color: c.border),
         checkmarkColor: c.accentForeground,
       ),
       iconTheme: IconThemeData(color: c.textPrimary),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.accent.withValues(alpha: 0.14),
+        indicatorColor: c.activeIndicator,
         surfaceTintColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -192,7 +214,7 @@ abstract final class AppTheme {
       ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.accent.withValues(alpha: 0.14),
+        indicatorColor: c.activeIndicator,
         selectedIconTheme: IconThemeData(color: c.accentForeground),
         unselectedIconTheme: IconThemeData(color: c.textSecondary),
         selectedLabelTextStyle: TextStyle(

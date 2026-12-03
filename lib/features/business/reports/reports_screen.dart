@@ -13,6 +13,7 @@ import '../../../demo/models/demo_business.dart';
 import '../../../demo/models/demo_invoice.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Small set of understandable demo reports (DEMO_SCOPE.md §5.6). No
 /// accounting and no net profit.
@@ -127,7 +128,7 @@ class ReportsScreen extends StatelessWidget {
             ),
           ),
           SectionHeader(l10n.reportProductMovement),
-          Card(
+          GlassCard(
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
@@ -177,7 +178,7 @@ class _RankedList extends StatelessWidget {
         style: text.bodySmall,
       );
     }
-    return Card(
+    return GlassCard(
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [

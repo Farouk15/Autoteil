@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
+import 'glass_card.dart';
 
 /// KPI tile: icon, label and a prominent tabular value.
 class MetricCard extends StatelessWidget {
@@ -28,7 +29,7 @@ class MetricCard extends StatelessWidget {
     return Semantics(
       label: '$label: $value',
       excludeSemantics: true,
-      child: Card(
+      child: GlassCard(
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(

@@ -15,6 +15,7 @@ import '../shared/contact_sheet.dart';
 import '../shared/customer_labels.dart';
 import 'part_card.dart';
 import 'store_detail_screen.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Product details for one store listing. The store is contacted directly
 /// (simulated); there is no cart, order or price comparison.
@@ -99,7 +100,7 @@ class PartDetailScreen extends StatelessWidget {
           ),
           if (!preview) ...[
             SectionHeader(l10n.labelStore),
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
                 leading: const Icon(Icons.storefront_outlined),

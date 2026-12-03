@@ -9,6 +9,7 @@ import '../../../core/widgets/status_badge.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'access_request_card.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Sample in-app reminders. Opening the screen marks them read locally.
 /// No real push notifications exist in the demo.
@@ -67,7 +68,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           if (notifications.isEmpty)
             Text(l10n.noNotifications, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

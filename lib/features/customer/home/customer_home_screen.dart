@@ -18,6 +18,7 @@ import '../maintenance/maintenance_screen.dart';
 import '../maintenance/maintenance_widgets.dart';
 import '../notifications/notifications_screen.dart';
 import '../shared/vehicle_switcher.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Customer tabs reachable from Home shortcuts.
 enum CustomerTab { home, garage, centers, parts, profile }
@@ -127,7 +128,7 @@ class CustomerHomeScreen extends StatelessWidget {
           if (attention.isEmpty)
             Text(l10n.homeAllGood, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

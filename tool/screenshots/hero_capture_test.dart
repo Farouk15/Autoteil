@@ -55,6 +55,8 @@ void main() {
       if (locale.languageCode == 'ar' && entry.key == 'tablet') continue;
       final name = 'hero_${locale.languageCode}_${entry.key}';
       testWidgets(name, (tester) async {
+        // Real shadows (tests draw them as solid outlines by default).
+        debugDisableShadows = false;
         await pumpDemoApp(tester, size: entry.value, locale: locale);
         final dpr = entry.key == 'desktop' ? 1.0 : 2.0;
         tester.view.devicePixelRatio = dpr;
@@ -70,6 +72,7 @@ void main() {
           find.byType(MaterialApp),
           matchesGoldenFile('out/$name.png'),
         );
+        debugDisableShadows = true;
       });
     }
   }

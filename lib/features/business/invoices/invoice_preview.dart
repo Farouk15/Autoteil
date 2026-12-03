@@ -9,6 +9,7 @@ import '../../../demo/logic/invoice_logic.dart';
 import '../../../demo/models/demo_invoice.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Readable invoice preview, clearly labelled as a demo, not a tax invoice
 /// (DEMO_SCOPE.md §5.5).
@@ -43,7 +44,7 @@ class InvoicePreview extends StatelessWidget {
       ),
     );
 
-    return Card(
+    return GlassCard(
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

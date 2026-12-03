@@ -20,6 +20,7 @@ import '../../../demo/state/invoice_draft_controller.dart';
 import '../shared/business_labels.dart';
 import 'invoice_screens.dart';
 import 'item_picker_sheet.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Key demo flow: build a mixed service/part invoice and confirm it once.
 /// Leaving before confirmation changes nothing.
@@ -314,7 +315,7 @@ class _LineCard extends StatelessWidget {
     final limit = draft.stockLimit(line);
     final isService = line.type == InvoiceLineType.service;
 
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(

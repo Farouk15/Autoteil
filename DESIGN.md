@@ -48,7 +48,10 @@ quality, trust and simplicity. It must not look like a racing game.
   ----------------- ----------- ------------------------------------------
   Graphite Black    `#111315`   Primary brand colour; dark canvas; light text
   Racing Red        `#D71920`   Primary accent (actions, active states)
-  Off White         `#F2F2F0`   Light-mode canvas
+  Hot Pink          `#FF2D8D`   Secondary accent; hot-pink gradient start
+  Hot Pink Deep     `#D41475`   Hot-pink gradient end; text-safe pink
+  Off White         `#F2F2F0`   Brand off-white
+  Light Canvas      `#F8F7FA`   Light-mode background (all screens)
   Dark Graphite     `#25292E`   Dark-mode cards, surfaces, navigation
   Metallic Silver   `#A7ADB4`   Borders, secondary elements, dark secondary text
   Success           `#16A36A`   Healthy, paid, in-stock
@@ -59,14 +62,51 @@ quality, trust and simplicity. It must not look like a racing game.
 Usage rules: reserve Racing Red for primary actions, active/selected
 states and important highlights, never ordinary descriptive text.
 Decorative icons, charts and avatars use the neutral `emphasis` token
-(graphite in light, silver in dark). Avoid gradients, glows and heavy
-shadows. All values live only in `lib/core/theme/app_colors.dart`.
+(graphite in light, silver in dark). All values live only in
+`lib/core/theme/app_colors.dart`.
+
+Brand gradients (product-owner decisions, 2026-12-03): Black, Racing
+Red and Hot Pink form the identity.
+
+-   **Action gradient** Racing Red → Hot Pink Deep: enabled primary
+    (filled) button fills and the "Teil" half of the wordmark (dark mode:
+    `#FF5A5F` → Hot Pink). Destructive buttons stay solid error red;
+    disabled buttons stay flat; selected segmented buttons stay solid red.
+-   **Hot-pink gradient** Hot Pink → Hot Pink Deep: decorative, text-free
+    accents only (welcome-hero eyebrow rule, stripe and road glow).
+-   White on Hot Pink is only 3.5:1, so no text sits on `#FF2D8D`; white
+    on Hot Pink Deep is 5.0:1.
+
+Subtle glassmorphism (2026-12-03), applied through shared theme and
+widgets only, no screen redesign:
+
+-   Cards (`GlassCard`, a drop-in for `Card`, also inside `SurfaceCard`
+    and `MetricCard`; fill/border/shadow from `CardTheme`).
+    **Light mode (2026-12-03):** clean, opaque white cards on the flat
+    `#F8F7FA` canvas, no page glow and no blur; the glass reads through a
+    4% Hot Pink corner tint, a hairline fading from 25% Hot Pink and an 8%
+    graphite shadow. **Dark mode:** 30% opacity Dark Graphite fill, a
+    25px backdrop blur (Gaussian sigma, logical px) clipped to the card
+    shape, a
+    hairline that fades from a 35% Hot Pink top-start corner into the
+    neutral border, a 5% Hot Pink sheen on the same corner, and a soft
+    elevation-3 shadow. Implemented by `GlassBorder`.
+-   `PageBody`, `FormPageBody` and the welcome page's role section sit on
+    `GlassBackdrop`: in dark mode only, a faint pink glow (top-end) and red glow
+    (bottom-start) behind content so the translucency reads. Both glows
+    mirror in RTL.
+-   Selected navigation items and chips use a pink `activeIndicator`
+    tint; their icon stays Racing Red.
+-   Blur uses `BackdropFilter.grouped` under one `BackdropGroup` per
+    page (`GlassBackdrop`), so all cards on a page share a single
+    backdrop read. Use `GlassCard`, never a bare `Card`, for new cards.
+-   No other gradients, glows, neon effects or heavy shadows.
 
 ### 2.3 Light (default) and dark themes
 
   Token              Light       Dark
   ------------------ ----------- -----------
-  `canvas`           `#F2F2F0`   `#111315`
+  `canvas`           `#F8F7FA`   `#111315`
   `surface`          `#FFFFFF`   `#25292E`
   `surfaceNested`    `#EBEBE8`   `#1B1E22`
   `border`           `#DCDEE0`   `#363B41`
@@ -108,7 +148,7 @@ exact brand value (white on `#D71920` is 5.2:1).
     46--48dp high.
 -   Search controls: approximately 42--48dp high.
 -   Use 8dp spacing increments where practical.
--   Use hairline borders and minimal shadows; avoid excessive gradients.
+-   Use hairline borders and minimal shadows; gradients only as in §2.2.
 -   Respect safe areas, keyboard insets, and scrolling.
 -   Use responsive constraints on web/tablet rather than stretching
     phone layouts across desktop.

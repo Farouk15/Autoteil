@@ -199,7 +199,11 @@ class _HeroCopy extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(width: AppSpacing.xl, height: 2, color: colors.accent),
+              Container(
+                width: AppSpacing.xl,
+                height: 2,
+                decoration: BoxDecoration(gradient: colors.accentGradientVivid),
+              ),
               const SizedBox(width: AppSpacing.md),
               Flexible(
                 child: Text(
@@ -220,14 +224,17 @@ class _HeroCopy extends StatelessWidget {
           start: 0.1,
           child: Semantics(
             header: true,
-            child: Text(
-              l10n.heroTitle,
-              style: text.displaySmall?.copyWith(
-                color: colors.textPrimary,
-                fontSize: titleSize,
-                fontWeight: FontWeight.w700,
-                height: latin ? 1.05 : 1.3,
-                letterSpacing: latin ? -titleSize * 0.025 : 0,
+            child: _GradientText(
+              gradient: _titleGradient,
+              child: Text(
+                l10n.heroTitle,
+                style: text.displaySmall?.copyWith(
+                  color: colors.textPrimary,
+                  fontSize: titleSize,
+                  fontWeight: FontWeight.w700,
+                  height: latin ? 1.05 : 1.3,
+                  letterSpacing: latin ? -titleSize * 0.025 : 0,
+                ),
               ),
             ),
           ),
@@ -371,10 +378,75 @@ class _HeroImage extends StatelessWidget {
                   ),
                 ),
               ),
+              // Racing Red → Hot Pink light pooling on the road under the car.
+              Opacity(
+                opacity: t,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(0, 1.1),
+                      radius: 0.9,
+                      colors: [
+                        AppPalette.hotPink.withValues(alpha: 0.28),
+                        AppPalette.racingRed.withValues(alpha: 0.12),
+                        AppPalette.racingRed.withValues(alpha: 0),
+                      ],
+                      stops: const [0, 0.45, 1],
+                    ),
+                  ),
+                ),
+              ),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Opacity(
+                  opacity: t,
+                  child: Container(
+                    height: 2,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppPalette.racingRed.withValues(alpha: 0),
+                          AppPalette.racingRed,
+                          AppPalette.hotPink,
+                          AppPalette.hotPink.withValues(alpha: 0),
+                        ],
+                        stops: const [0, 0.3, 0.7, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Hero headline: white that warms into Hot Pink towards the line end.
+const _titleGradient = LinearGradient(
+  begin: AlignmentDirectional.centerStart,
+  end: AlignmentDirectional.centerEnd,
+  colors: [AppPalette.white, AppPalette.white, AppPalette.hotPink],
+  stops: [0, 0.45, 1],
+);
+
+/// Paints [child] (text) with [gradient], resolving start/end for RTL.
+class _GradientText extends StatelessWidget {
+  const _GradientText({required this.gradient, required this.child});
+
+  final LinearGradient gradient;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final direction = Directionality.of(context);
+    return ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (bounds) =>
+          gradient.createShader(bounds, textDirection: direction),
+      child: child,
     );
   }
 }

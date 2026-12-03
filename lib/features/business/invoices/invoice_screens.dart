@@ -13,6 +13,7 @@ import '../../../demo/models/demo_invoice.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'create_invoice_screen.dart';
 import 'invoice_preview.dart';
+import '../../../core/widgets/glass_card.dart';
 
 void openInvoice(BuildContext context, DemoInvoice invoice) {
   Navigator.of(context).push(
@@ -101,7 +102,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     ),
                   )
                 else
-                  Card(
+                  GlassCard(
                     clipBehavior: Clip.antiAlias,
                     child: Column(
                       children: [

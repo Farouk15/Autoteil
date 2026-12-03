@@ -26,7 +26,13 @@ Future<bool> showConfirmDialog(
         ),
         FilledButton(
           style: destructive
-              ? FilledButton.styleFrom(backgroundColor: colors.error)
+              ? FilledButton.styleFrom(
+                  backgroundColor: colors.error,
+                  // Destructive actions stay solid error red, not the
+                  // brand gradient.
+                  backgroundBuilder: (context, states, child) =>
+                      child ?? const SizedBox.shrink(),
+                )
               : null,
           onPressed: () => Navigator.of(context).pop(true),
           child: Text(confirmLabel),

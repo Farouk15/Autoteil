@@ -17,6 +17,7 @@ import '../inventory/inventory_screen.dart';
 import '../invoices/invoice_preview.dart';
 import '../invoices/invoice_screens.dart';
 import '../shared/business_labels.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Business dashboard for service centers and parts stores (a store shows
 /// products instead of customers). Every figure is derived from local invoices
@@ -147,7 +148,7 @@ class _ServiceCenterDashboardScreenState
           if (lowStock.isEmpty)
             Text(l10n.noLowStock, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
@@ -174,7 +175,7 @@ class _ServiceCenterDashboardScreenState
           if (invoices.isEmpty)
             Text(l10n.noInvoicesBody, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

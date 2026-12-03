@@ -63,6 +63,8 @@ void main() {
 
   for (final mode in const [ThemeMode.light, ThemeMode.dark]) {
     testWidgets('capture ${mode.name}', (tester) async {
+      // Real shadows (tests draw them as solid outlines by default).
+      debugDisableShadows = false;
       final h = await pumpDemoApp(tester, size: const Size(390, 844));
       tester.view.devicePixelRatio = 2;
       tester.view.physicalSize = const Size(780, 1688);
@@ -89,6 +91,7 @@ void main() {
       await _shot(tester, '${m}_6_center_tab1');
       await tester.tap(find.byType(NavigationDestination).at(2));
       await _shot(tester, '${m}_7_center_tab2');
+      debugDisableShadows = true;
     });
   }
 }

@@ -7,6 +7,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/autoteil_wordmark.dart';
 import '../../core/widgets/demo_badge.dart';
+import '../../core/widgets/glass_backdrop.dart';
 import '../../core/widgets/layout.dart';
 import '../settings/presentation_toggles.dart';
 import 'welcome_hero.dart';
@@ -81,73 +82,75 @@ class _RoleSelectorScreenState extends State<RoleSelectorScreen> {
                 onGetStarted: _scrollToRoles,
               ),
             ),
-            Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: AppSizes.maxContentWidth,
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.screenMargin,
-                      AppSpacing.sm,
-                      AppSpacing.screenMargin,
-                      AppSpacing.xl,
-                    ),
-                    child: Column(
-                      key: _rolesKey,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const SizedBox(height: AppSpacing.lg),
-                        const Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: DemoBadge(),
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            l10n.roleSelectorTitle,
-                            style: text.headlineSmall,
+            GlassBackdrop(
+              child: Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppSizes.maxContentWidth,
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.screenMargin,
+                        AppSpacing.sm,
+                        AppSpacing.screenMargin,
+                        AppSpacing.xl,
+                      ),
+                      child: Column(
+                        key: _rolesKey,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const SizedBox(height: AppSpacing.lg),
+                          const Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: DemoBadge(),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          l10n.roleSelectorSubtitle,
-                          style: text.bodyMedium?.copyWith(
-                            color: colors.textSecondary,
+                          const SizedBox(height: AppSpacing.md),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              l10n.roleSelectorTitle,
+                              style: text.headlineSmall,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
-                        _RoleCard(
-                          role: DemoRole.carOwner,
-                          icon: Icons.directions_car_filled_outlined,
-                          title: l10n.roleCarOwnerTitle,
-                          description: l10n.roleCarOwnerDescription,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        _RoleCard(
-                          role: DemoRole.serviceCenter,
-                          icon: Icons.build_circle_outlined,
-                          title: l10n.roleServiceCenterTitle,
-                          description: l10n.roleServiceCenterDescription,
-                        ),
-                        const SizedBox(height: AppSpacing.md),
-                        _RoleCard(
-                          role: DemoRole.partsStore,
-                          icon: Icons.inventory_2_outlined,
-                          title: l10n.rolePartsStoreTitle,
-                          description: l10n.rolePartsStoreDescription,
-                        ),
-                        const SizedBox(height: AppSpacing.xl),
-                        Text(
-                          l10n.demoModeExplanation,
-                          style: text.bodySmall,
-                          textAlign: TextAlign.center,
-                        ),
-                      ],
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            l10n.roleSelectorSubtitle,
+                            style: text.bodyMedium?.copyWith(
+                              color: colors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          _RoleCard(
+                            role: DemoRole.carOwner,
+                            icon: Icons.directions_car_filled_outlined,
+                            title: l10n.roleCarOwnerTitle,
+                            description: l10n.roleCarOwnerDescription,
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          _RoleCard(
+                            role: DemoRole.serviceCenter,
+                            icon: Icons.build_circle_outlined,
+                            title: l10n.roleServiceCenterTitle,
+                            description: l10n.roleServiceCenterDescription,
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          _RoleCard(
+                            role: DemoRole.partsStore,
+                            icon: Icons.inventory_2_outlined,
+                            title: l10n.rolePartsStoreTitle,
+                            description: l10n.rolePartsStoreDescription,
+                          ),
+                          const SizedBox(height: AppSpacing.xl),
+                          Text(
+                            l10n.demoModeExplanation,
+                            style: text.bodySmall,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -189,7 +192,14 @@ class _RoleCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: colors.accent.withValues(alpha: 0.10),
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: [
+                    for (final c in colors.accentGradient.colors)
+                      c.withValues(alpha: 0.12),
+                  ],
+                ),
                 borderRadius: BorderRadius.circular(AppRadii.control),
               ),
               child: Icon(icon, color: colors.accentForeground),

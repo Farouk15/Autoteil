@@ -14,6 +14,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../invoices/invoice_preview.dart';
 import '../invoices/invoice_screens.dart';
+import '../../../core/widgets/glass_card.dart';
 
 class CustomerDetailScreen extends StatelessWidget {
   const CustomerDetailScreen({super.key, required this.customerId});
@@ -78,7 +79,7 @@ class CustomerDetailScreen extends StatelessWidget {
           if (invoices.isEmpty)
             Text(l10n.noCustomerInvoices, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
@@ -240,7 +241,7 @@ class _ProtectedHistory extends StatelessWidget {
             if (records.isEmpty) {
               return Text(l10n.noHistoryRecords, style: text.bodySmall);
             }
-            return Card(
+            return GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

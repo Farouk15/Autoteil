@@ -7,7 +7,12 @@ abstract final class AppPalette {
   // Brand palette.
   static const graphiteBlack = Color(0xFF111315); // Primary brand colour
   static const racingRed = Color(0xFFD71920); // Primary accent
-  static const offWhite = Color(0xFFF2F2F0); // Light background
+  static const hotPink = Color(0xFFFF2D8D); // Secondary accent (gradient start)
+  static const hotPinkDeep = Color(
+    0xFFD41475,
+  ); // Secondary accent (gradient end)
+  static const offWhite = Color(0xFFF2F2F0); // Brand off-white
+  static const lightCanvas = Color(0xFFF8F7FA); // Light-mode background
   static const darkGraphite = Color(0xFF25292E); // Dark surfaces/cards
   static const metallicSilver = Color(0xFFA7ADB4); // Borders, secondary
   static const white = Color(0xFFFFFFFF);
@@ -35,6 +40,31 @@ abstract final class AppPalette {
   static const darkRedForeground = Color(0xFFFF5A5F);
   static const darkInfo = Color(0xFF5B9BE0);
 
+  // Hot Pink is only 3.5:1 under white text, so gradients that carry text
+  // (button fills, wordmark on light) end on Hot Pink Deep, which keeps
+  // 5.0:1. Purely decorative gradients may use both pinks.
+
+  // Subtle glassmorphism (DESIGN.md §2.2): translucent surfaces, hairline
+  // borders, soft shadows and a faint ambient glow behind page content.
+  // Light mode keeps cards clean, opaque white on the off-white canvas;
+  // the glass reads through a faint pink tint, hairline and soft shadow.
+  static const lightGlassSurface = white;
+  static const lightGlassBorder = Color(0xCCDCDEE0); // lightBorder, 80%
+  static const lightGlassShadow = Color(0x14111315); // graphite, 8%
+  static const darkGlassSurface = Color(0x4D25292E); // darkGraphite, 30%
+  static const darkGlassBorder = Color(0x1FFFFFFF); // white, 12%
+  static const darkGlassShadow = Color(0x66000000); // black, 40%
+  static const lightGlassEdgeHighlight = Color(0x40FF2D8D); // hotPink, 25%
+  static const lightGlassSheen = Color(0x0AFF2D8D); // hotPink, 4%
+  static const darkGlassEdgeHighlight = Color(0x59FF2D8D); // hotPink, 35%
+  static const darkGlassSheen = Color(0x0DFF2D8D); // hotPink, 5%
+  static const darkAmbientGlow = Color(0x24FF2D8D); // hotPink, 14%
+  static const darkAmbientGlowRed = Color(0x12D71920); // racingRed, 7%
+  // Light mode has a flat, consistent off-white background (no glow).
+  static const transparent = Color(0x00000000);
+  static const lightActiveIndicator = Color(0x24D41475); // hotPinkDeep, 14%
+  static const darkActiveIndicator = Color(0x33FF2D8D); // hotPink, 20%
+
   static const productImageBackground = white; // bg.product.image
 }
 
@@ -57,6 +87,17 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     required this.error,
     required this.info,
     required this.productImageBackground,
+    required this.accentGradient,
+    required this.accentGradientForeground,
+    required this.accentGradientVivid,
+    required this.glassSurface,
+    required this.glassBorder,
+    required this.glassShadow,
+    required this.ambientGlow,
+    required this.activeIndicator,
+    required this.glassEdgeHighlight,
+    required this.glassSheen,
+    required this.ambientGlowSecondary,
   });
 
   final Color canvas;
@@ -82,8 +123,42 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
   final Color info;
   final Color productImageBackground;
 
+  /// Signature Racing Red → Hot Pink fill for primary actions (white label
+  /// stays at 4.5:1 or better across the whole gradient).
+  final LinearGradient accentGradient;
+
+  /// Gradient for text drawn directly on the theme's canvas (wordmark).
+  final LinearGradient accentGradientForeground;
+
+  /// Hot Pink → Hot Pink Deep for decorative accents only (no text).
+  final LinearGradient accentGradientVivid;
+
+  /// Translucent card/container fill (subtle glassmorphism).
+  final Color glassSurface;
+
+  /// Neutral hairline of glass surfaces (fades in from a pink edge).
+  final Color glassBorder;
+
+  /// Soft shadow under glass surfaces.
+  final Color glassShadow;
+
+  /// Faint pink glow painted behind page content so glass reads as glass.
+  final Color ambientGlow;
+
+  /// Tint behind selected navigation items and chips.
+  final Color activeIndicator;
+
+  /// Pink start of a glass card's hairline (top-start corner).
+  final Color glassEdgeHighlight;
+
+  /// Faint pink tint across a glass card's top-start corner.
+  final Color glassSheen;
+
+  /// Second (red, bottom-start) ambient glow behind page content.
+  final Color ambientGlowSecondary;
+
   static const light = AutoTeilColors(
-    canvas: AppPalette.offWhite,
+    canvas: AppPalette.lightCanvas,
     surface: AppPalette.white,
     surfaceNested: AppPalette.lightSurfaceNested,
     border: AppPalette.lightBorder,
@@ -98,6 +173,17 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     error: AppPalette.error,
     info: AppPalette.info,
     productImageBackground: AppPalette.productImageBackground,
+    accentGradient: _fillGradient,
+    accentGradientForeground: _fillGradient,
+    accentGradientVivid: _vividGradient,
+    glassSurface: AppPalette.lightGlassSurface,
+    glassBorder: AppPalette.lightGlassBorder,
+    glassShadow: AppPalette.lightGlassShadow,
+    ambientGlow: AppPalette.transparent,
+    activeIndicator: AppPalette.lightActiveIndicator,
+    glassEdgeHighlight: AppPalette.lightGlassEdgeHighlight,
+    glassSheen: AppPalette.lightGlassSheen,
+    ambientGlowSecondary: AppPalette.transparent,
   );
 
   static const dark = AutoTeilColors(
@@ -116,6 +202,33 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     error: AppPalette.darkRedForeground,
     info: AppPalette.darkInfo,
     productImageBackground: AppPalette.productImageBackground,
+    accentGradient: _fillGradient,
+    accentGradientForeground: LinearGradient(
+      begin: AlignmentDirectional.centerStart,
+      end: AlignmentDirectional.centerEnd,
+      colors: [AppPalette.darkRedForeground, AppPalette.hotPink],
+    ),
+    accentGradientVivid: _vividGradient,
+    glassSurface: AppPalette.darkGlassSurface,
+    glassBorder: AppPalette.darkGlassBorder,
+    glassShadow: AppPalette.darkGlassShadow,
+    ambientGlow: AppPalette.darkAmbientGlow,
+    activeIndicator: AppPalette.darkActiveIndicator,
+    glassEdgeHighlight: AppPalette.darkGlassEdgeHighlight,
+    glassSheen: AppPalette.darkGlassSheen,
+    ambientGlowSecondary: AppPalette.darkAmbientGlowRed,
+  );
+
+  static const _fillGradient = LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: [AppPalette.racingRed, AppPalette.hotPinkDeep],
+  );
+
+  static const _vividGradient = LinearGradient(
+    begin: AlignmentDirectional.centerStart,
+    end: AlignmentDirectional.centerEnd,
+    colors: [AppPalette.hotPink, AppPalette.hotPinkDeep],
   );
 
   static AutoTeilColors of(BuildContext context) =>
@@ -138,6 +251,17 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
     Color? error,
     Color? info,
     Color? productImageBackground,
+    LinearGradient? accentGradient,
+    LinearGradient? accentGradientForeground,
+    LinearGradient? accentGradientVivid,
+    Color? glassSurface,
+    Color? glassBorder,
+    Color? glassShadow,
+    Color? ambientGlow,
+    Color? activeIndicator,
+    Color? glassEdgeHighlight,
+    Color? glassSheen,
+    Color? ambientGlowSecondary,
   }) {
     return AutoTeilColors(
       canvas: canvas ?? this.canvas,
@@ -156,6 +280,18 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
       info: info ?? this.info,
       productImageBackground:
           productImageBackground ?? this.productImageBackground,
+      accentGradient: accentGradient ?? this.accentGradient,
+      accentGradientForeground:
+          accentGradientForeground ?? this.accentGradientForeground,
+      accentGradientVivid: accentGradientVivid ?? this.accentGradientVivid,
+      glassSurface: glassSurface ?? this.glassSurface,
+      glassBorder: glassBorder ?? this.glassBorder,
+      glassShadow: glassShadow ?? this.glassShadow,
+      ambientGlow: ambientGlow ?? this.ambientGlow,
+      activeIndicator: activeIndicator ?? this.activeIndicator,
+      glassEdgeHighlight: glassEdgeHighlight ?? this.glassEdgeHighlight,
+      glassSheen: glassSheen ?? this.glassSheen,
+      ambientGlowSecondary: ambientGlowSecondary ?? this.ambientGlowSecondary,
     );
   }
 
@@ -184,6 +320,37 @@ class AutoTeilColors extends ThemeExtension<AutoTeilColors> {
       productImageBackground: Color.lerp(
         productImageBackground,
         other.productImageBackground,
+        t,
+      )!,
+      accentGradient: LinearGradient.lerp(
+        accentGradient,
+        other.accentGradient,
+        t,
+      )!,
+      accentGradientForeground: LinearGradient.lerp(
+        accentGradientForeground,
+        other.accentGradientForeground,
+        t,
+      )!,
+      accentGradientVivid: LinearGradient.lerp(
+        accentGradientVivid,
+        other.accentGradientVivid,
+        t,
+      )!,
+      glassSurface: Color.lerp(glassSurface, other.glassSurface, t)!,
+      glassBorder: Color.lerp(glassBorder, other.glassBorder, t)!,
+      glassShadow: Color.lerp(glassShadow, other.glassShadow, t)!,
+      ambientGlow: Color.lerp(ambientGlow, other.ambientGlow, t)!,
+      activeIndicator: Color.lerp(activeIndicator, other.activeIndicator, t)!,
+      glassEdgeHighlight: Color.lerp(
+        glassEdgeHighlight,
+        other.glassEdgeHighlight,
+        t,
+      )!,
+      glassSheen: Color.lerp(glassSheen, other.glassSheen, t)!,
+      ambientGlowSecondary: Color.lerp(
+        ambientGlowSecondary,
+        other.ambientGlowSecondary,
         t,
       )!,
     );

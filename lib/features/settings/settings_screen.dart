@@ -9,6 +9,7 @@ import '../../core/widgets/confirm_dialog.dart';
 import '../../core/widgets/demo_badge.dart';
 import '../../core/widgets/layout.dart';
 import '../../demo/state/demo_controller.dart';
+import '../../core/widgets/glass_card.dart';
 
 /// Standalone settings page (used from the business "More" tab).
 class SettingsScreen extends StatelessWidget {
@@ -104,7 +105,7 @@ class SettingsSections extends StatelessWidget {
           ),
         ),
         SectionHeader(l10n.settingsDemoSection),
-        Card(
+        GlassCard(
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [

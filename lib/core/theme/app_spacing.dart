@@ -28,6 +28,12 @@ abstract final class AppSizes {
   static const double iconLg = 32;
   static const double borderWidth = 1;
 
+  /// Soft shadow depth of glass cards.
+  static const double glassElevation = 3;
+
+  /// Backdrop blur of glass cards (Gaussian sigma, logical px).
+  static const double glassBlur = 25;
+
   /// Maximum width of phone-style content on tablets/desktop/web.
   static const double maxContentWidth = 720;
 

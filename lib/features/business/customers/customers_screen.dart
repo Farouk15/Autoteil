@@ -10,6 +10,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'customer_detail_screen.dart';
 import 'vehicle_intake_screen.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Root "Customers" tab with local search and the intake action.
 class CustomersScreen extends StatefulWidget {
@@ -84,7 +85,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                     ),
                   )
                 else
-                  Card(
+                  GlassCard(
                     clipBehavior: Clip.antiAlias,
                     child: Column(
                       children: [

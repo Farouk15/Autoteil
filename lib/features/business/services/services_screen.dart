@@ -12,6 +12,7 @@ import '../../../demo/models/demo_catalog.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../shared/business_labels.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Service catalog with fixed and variable prices. No booking.
 class ServicesScreen extends StatelessWidget {
@@ -53,7 +54,7 @@ class ServicesScreen extends StatelessWidget {
               children: [
                 Text(l10n.noBookingNote, style: text.bodySmall),
                 const SizedBox(height: AppSpacing.md),
-                Card(
+                GlassCard(
                   clipBehavior: Clip.antiAlias,
                   child: Column(
                     children: [

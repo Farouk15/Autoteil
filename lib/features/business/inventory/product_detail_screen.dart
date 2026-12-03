@@ -10,6 +10,7 @@ import '../../../demo/state/demo_controller.dart';
 import '../shared/business_labels.dart';
 import 'product_form_screen.dart';
 import 'stock_adjustment_sheet.dart';
+import '../../../core/widgets/glass_card.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   const ProductDetailScreen({super.key, required this.productId});
@@ -120,7 +121,7 @@ class ProductDetailScreen extends StatelessWidget {
           if (adjustments.isEmpty)
             Text(l10n.noStockAdjustments, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [

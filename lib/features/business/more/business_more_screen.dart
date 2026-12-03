@@ -7,6 +7,7 @@ import '../../settings/settings_screen.dart';
 import '../reports/reports_screen.dart';
 import '../services/services_screen.dart';
 import '../shared/business_labels.dart';
+import '../../../core/widgets/glass_card.dart';
 
 /// Secondary business modules. Modules from later phases are shown disabled
 /// with the reason, never as dead buttons (DEMO_IMPLEMENTATION.md §9).
@@ -32,7 +33,7 @@ class BusinessMoreScreen extends StatelessWidget {
       ),
       body: PageBody(
         children: [
-          Card(
+          GlassCard(
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [

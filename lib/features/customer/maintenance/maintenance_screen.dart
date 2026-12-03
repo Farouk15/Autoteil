@@ -11,6 +11,7 @@ import '../../../demo/state/demo_controller.dart';
 import 'maintenance_widgets.dart';
 import 'manual_service_screen.dart';
 import 'record_detail_screen.dart';
+import '../../../core/widgets/glass_card.dart';
 
 void openMaintenance(BuildContext context, String vehicleId) {
   Navigator.of(context).push(
@@ -73,7 +74,7 @@ class MaintenanceScreen extends StatelessWidget {
           if (estimates.isEmpty)
             Text(l10n.noReminders, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
@@ -90,7 +91,7 @@ class MaintenanceScreen extends StatelessWidget {
           if (history.isEmpty)
             Text(l10n.noHistoryRecords, style: text.bodySmall)
           else
-            Card(
+            GlassCard(
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
