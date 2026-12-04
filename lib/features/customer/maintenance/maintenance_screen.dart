@@ -13,6 +13,7 @@ import 'maintenance_widgets.dart';
 import 'manual_service_screen.dart';
 import 'record_detail_screen.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 void openMaintenance(BuildContext context, String vehicleId) {
   Navigator.of(context).push(
@@ -39,7 +40,7 @@ class MaintenanceScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.directions_car_outlined,
+          icon: AppIcon.car,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),
@@ -64,7 +65,7 @@ class MaintenanceScreen extends StatelessWidget {
             builder: (_) => ManualServiceScreen(vehicleId: vehicle.id),
           ),
         ),
-        icon: const Icon(Icons.add),
+        icon: const AppIconView.mono(AppIcon.add),
         label: Text(l10n.addPastService),
       ),
       body: PageBody(

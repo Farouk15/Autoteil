@@ -9,6 +9,7 @@ import '../../../demo/models/demo_invoice.dart';
 import '../../../demo/models/demo_maintenance.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// One history entry: date, mileage, provider, amount, services performed
 /// and parts replaced. Invoice-based entries list the invoice lines.
@@ -37,7 +38,7 @@ class RecordDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.history,
+          icon: AppIcon.history,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),

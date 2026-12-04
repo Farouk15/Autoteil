@@ -15,6 +15,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'center_detail_screen.dart';
 import 'osm_tiles.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Opens the map from the Centers list ("Map view").
 void openCentersMap(BuildContext context) {
@@ -114,7 +115,7 @@ class _CentersMapScreenState extends State<CentersMapScreen> {
         actions: [
           TextButton.icon(
             onPressed: () => Navigator.of(context).maybePop(),
-            icon: const Icon(Icons.view_list_outlined),
+            icon: const AppIconView(AppIcon.listView),
             label: Text(l10n.mapListView),
           ),
           const SizedBox(width: AppSpacing.xs),
@@ -321,24 +322,24 @@ class _MapControls extends StatelessWidget {
           IconButton(
             tooltip: l10n.mapZoomIn,
             onPressed: onZoomIn,
-            icon: const Icon(Icons.add),
+            icon: const AppIconView(AppIcon.add),
           ),
           IconButton(
             tooltip: l10n.mapZoomOut,
             onPressed: onZoomOut,
-            icon: const Icon(Icons.remove),
+            icon: const AppIconView(AppIcon.remove),
           ),
           if (onShowAll != null)
             IconButton(
               tooltip: l10n.mapShowAllCenters,
               onPressed: onShowAll,
-              icon: const Icon(Icons.zoom_out_map),
+              icon: const AppIconView(AppIcon.fitAll),
             ),
           if (onMyLocation != null)
             IconButton(
               tooltip: l10n.mapGoToMyLocation,
               onPressed: onMyLocation,
-              icon: const Icon(Icons.my_location),
+              icon: const AppIconView(AppIcon.myLocation),
             ),
         ],
       ),
@@ -346,7 +347,8 @@ class _MapControls extends StatelessWidget {
   }
 }
 
-/// A service center pin: neutral when idle, brand red when selected.
+/// A service center pin: the vivid icon when idle, brand colour and larger
+/// when selected.
 /// The 48dp marker box is the touch target; the dot inside stays small.
 class _CenterMarker extends StatelessWidget {
   const _CenterMarker({
@@ -373,27 +375,17 @@ class _CenterMarker extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
+        // The icon itself is the pin: vivid when idle, brand colour and
+        // larger when selected; no circle, ring or shadow behind it.
         child: Center(
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: selected ? colors.accent : colors.emphasis,
-              border: Border.all(color: colors.surface, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.glassShadow,
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Icon(
-              Icons.car_repair,
-              size: selected ? 22 : 18,
-              color: selected ? colors.onAccent : colors.surface,
+          child: SizedBox.square(
+            dimension: size,
+            child: Center(
+              child: AppIconView(
+                AppIcon.serviceCenter,
+                size: selected ? 22 : 18,
+                color: selected ? colors.accentForeground : null,
+              ),
             ),
           ),
         ),
@@ -469,7 +461,7 @@ class _CenterInfoCard extends StatelessWidget {
                 IconButton(
                   tooltip: l10n.mapCloseCard,
                   onPressed: onClose,
-                  icon: const Icon(Icons.close),
+                  icon: const AppIconView(AppIcon.close),
                 ),
               ],
             ),
@@ -485,14 +477,14 @@ class _CenterInfoCard extends StatelessWidget {
                     children: [
                       StatusBadge(
                         label: center.area.of(context),
-                        icon: Icons.place_outlined,
+                        icon: AppIcon.place,
                       ),
                       StatusBadge(
                         label: l10n.demoRating(
                           center.rating.toStringAsFixed(1),
                         ),
                         tone: StatusTone.info,
-                        icon: Icons.star_outline,
+                        icon: AppIcon.rating,
                       ),
                     ],
                   ),
@@ -513,7 +505,7 @@ class _CenterInfoCard extends StatelessWidget {
                             CenterDetailScreen(businessId: center.id),
                       ),
                     ),
-                    icon: const Icon(Icons.storefront_outlined),
+                    icon: const AppIconView.mono(AppIcon.store),
                     label: Text(l10n.mapViewCenterDetails),
                   ),
                 ],

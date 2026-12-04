@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../icons/app_icon.dart';
 
 /// Centered icon, title, message and an optional next action.
 class EmptyState extends StatelessWidget {
@@ -13,7 +14,7 @@ class EmptyState extends StatelessWidget {
     this.action,
   });
 
-  final IconData icon;
+  final AppIcon icon;
   final String title;
   final String message;
   final Widget? action;
@@ -30,7 +31,7 @@ class EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 48, color: colors.textSecondary),
+              AppIconView(icon, size: 48),
               const SizedBox(height: AppSpacing.lg),
               Text(title, style: text.titleMedium, textAlign: TextAlign.center),
               const SizedBox(height: AppSpacing.sm),

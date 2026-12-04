@@ -8,10 +8,12 @@ import 'package:autoteil/features/business/invoices/create_invoice_screen.dart';
 import 'package:autoteil/features/business/invoices/invoice_screens.dart';
 import 'package:autoteil/features/business/reports/reports_screen.dart';
 import 'package:autoteil/features/business/services/services_screen.dart';
+import 'package:autoteil/core/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_demo_app.dart';
+import '../helpers/app_icon_finder.dart';
 
 /// Opens every nested P1 screen at 360dp and fails on any layout overflow.
 void main() {
@@ -69,8 +71,8 @@ void main() {
       );
       await tester.tap(find.byType(ChoiceChip).first);
       await tester.pumpAndSettle();
-      for (final icon in [Icons.handyman_outlined, Icons.add_box_outlined]) {
-        final button = find.byIcon(icon).first;
+      for (final icon in [AppIcon.service, AppIcon.addBox]) {
+        final button = findAppIcon(icon).first;
         await tester.ensureVisible(button);
         await tester.pumpAndSettle();
         await tester.tap(button);

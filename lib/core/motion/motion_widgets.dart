@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'app_motion.dart';
+import '../icons/app_icon.dart';
 
 /// Scales its child down while [pressed] and springs back on release.
 /// Purely visual: gestures stay with the child's own [InkWell] or button.
@@ -168,7 +169,7 @@ class _FadeThroughIndexedStackState extends State<FadeThroughIndexedStack>
 class PopInIcon extends StatefulWidget {
   const PopInIcon(this.icon, {super.key});
 
-  final IconData icon;
+  final AppIcon icon;
 
   @override
   State<PopInIcon> createState() => _PopInIconState();
@@ -203,7 +204,7 @@ class _PopInIconState extends State<PopInIcon>
 
   @override
   Widget build(BuildContext context) =>
-      ScaleTransition(scale: _scale, child: Icon(widget.icon));
+      ScaleTransition(scale: _scale, child: AppIconView(widget.icon));
 }
 
 /// An integer that rolls from its previous value to the new one, like an
@@ -407,4 +408,71 @@ class _OutlinePainter extends CustomPainter {
       old.gradient != gradient ||
       old.radius != radius ||
       old.direction != direction;
+}
+
+/// Swings its child like a ringing bell (UI Moments "Bell Toggle"): once
+/// when it first appears with [unread] > 0, and again whenever [unread]
+/// grows. Never loops; still when motion is reduced.
+class BellSwing extends StatefulWidget {
+  const BellSwing({super.key, required this.unread, required this.child});
+
+  final int unread;
+  final Widget child;
+
+  /// Swing angles in degrees, settling to rest.
+  static const angles = [0.0, 18.0, -15.0, 11.0, -7.0, 3.0, 0.0];
+  static const duration = Duration(milliseconds: 760);
+
+  @override
+  State<BellSwing> createState() => _BellSwingState();
+}
+
+class _BellSwingState extends State<BellSwing>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: BellSwing.duration,
+  );
+  late final Animation<double> _turns = TweenSequence<double>([
+    for (var i = 0; i < BellSwing.angles.length - 1; i++)
+      TweenSequenceItem(
+        tween: Tween(
+          begin: BellSwing.angles[i] / 360,
+          end: BellSwing.angles[i + 1] / 360,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
+        weight: 1,
+      ),
+  ]).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+  bool _started = false;
+
+  void _ring() {
+    if (!AppMotion.reduced(context)) _controller.forward(from: 0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (widget.unread > 0) _ring();
+  }
+
+  @override
+  void didUpdateWidget(BellSwing oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.unread > oldWidget.unread) _ring();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RotationTransition(
+    turns: _turns,
+    alignment: Alignment.topCenter,
+    child: widget.child,
+  );
 }

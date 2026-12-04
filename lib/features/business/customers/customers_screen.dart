@@ -11,6 +11,7 @@ import '../../../demo/state/demo_controller.dart';
 import 'customer_detail_screen.dart';
 import 'vehicle_intake_screen.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Root "Customers" tab with local search and the intake action.
 class CustomersScreen extends StatefulWidget {
@@ -59,12 +60,12 @@ class _CustomersScreenState extends State<CustomersScreen> {
             builder: (_) => VehicleIntakeScreen(businessId: widget.businessId),
           ),
         ),
-        icon: const Icon(Icons.add_road),
+        icon: const AppIconView.mono(AppIcon.road),
         label: Text(l10n.vehicleIntake),
       ),
       body: all.isEmpty
           ? EmptyState(
-              icon: Icons.people_outline,
+              icon: AppIcon.customers,
               title: l10n.noCustomersTitle,
               message: l10n.noCustomersBody,
             )
@@ -79,7 +80,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.xl),
                     child: EmptyState(
-                      icon: Icons.search_off,
+                      icon: AppIcon.noResults,
                       title: l10n.noResultsTitle,
                       message: l10n.noResultsBody,
                     ),
@@ -92,8 +93,11 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         for (var i = 0; i < customers.length; i++) ...[
                           if (i > 0) const Divider(),
                           ListTile(
-                            leading: const CircleAvatar(
-                              child: Icon(Icons.person_outline),
+                            leading: const SizedBox.square(
+                              dimension: 40,
+                              child: Center(
+                                child: AppIconView(AppIcon.profile),
+                              ),
                             ),
                             title: Text(customers[i].name.of(context)),
                             subtitle: Text(
@@ -104,7 +108,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                                   .whereType<String>()
                                   .join(', '),
                             ),
-                            trailing: const Icon(Icons.chevron_right),
+                            trailing: const AppIconView(AppIcon.chevronForward),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => CustomerDetailScreen(

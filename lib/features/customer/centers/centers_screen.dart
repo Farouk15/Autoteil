@@ -12,6 +12,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'center_detail_screen.dart';
 import 'centers_map_screen.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Browse, search and filter fictional service centers, with a separate
 /// OpenStreetMap view ("Map view"). No distances (DEMO_SCOPE.md §4.4).
@@ -108,7 +109,7 @@ class _CentersScreenState extends State<CentersScreen> {
             children: [
               OutlinedButton.icon(
                 onPressed: () => openCentersMap(context),
-                icon: const Icon(Icons.map_outlined),
+                icon: const AppIconView(AppIcon.map),
                 label: Text(l10n.mapViewButton),
               ),
               if (hasFilters)
@@ -125,7 +126,7 @@ class _CentersScreenState extends State<CentersScreen> {
           const SizedBox(height: AppSpacing.md),
           if (centers.isEmpty)
             EmptyState(
-              icon: Icons.search_off,
+              icon: AppIcon.noResults,
               title: l10n.noResultsTitle,
               message: l10n.noResultsBody,
             )
@@ -162,7 +163,7 @@ class _CenterCard extends StatelessWidget {
           Row(
             children: [
               Expanded(child: Text(center.name, style: text.titleMedium)),
-              const Icon(Icons.chevron_right),
+              const AppIconView(AppIcon.chevronForward),
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -173,12 +174,9 @@ class _CenterCard extends StatelessWidget {
               StatusBadge(
                 label: l10n.demoRating(center.rating.toStringAsFixed(1)),
                 tone: StatusTone.info,
-                icon: Icons.star_outline,
+                icon: AppIcon.rating,
               ),
-              StatusBadge(
-                label: center.area.of(context),
-                icon: Icons.place_outlined,
-              ),
+              StatusBadge(label: center.area.of(context), icon: AppIcon.place),
             ],
           ),
           const SizedBox(height: AppSpacing.sm),

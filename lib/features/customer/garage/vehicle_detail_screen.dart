@@ -12,6 +12,7 @@ import 'mileage_sheet.dart';
 import 'vehicle_form_screen.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/brand_logos/vehicle_showcase.dart';
+import '../../../core/icons/app_icon.dart';
 
 class VehicleDetailScreen extends StatelessWidget {
   const VehicleDetailScreen({super.key, required this.vehicleId});
@@ -30,7 +31,7 @@ class VehicleDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.directions_car_outlined,
+          icon: AppIcon.car,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),
@@ -44,7 +45,7 @@ class VehicleDetailScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: l10n.editVehicle,
-            icon: const Icon(Icons.edit_outlined),
+            icon: const AppIconView(AppIcon.edit),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => VehicleFormScreen(vehicleId: vehicle.id),
@@ -67,7 +68,7 @@ class VehicleDetailScreen extends StatelessWidget {
                       ? StatusBadge(
                           label: l10n.vehicleSelectedBadge,
                           tone: StatusTone.info,
-                          icon: Icons.check,
+                          icon: AppIcon.check,
                         )
                       : null,
                 ),
@@ -112,7 +113,7 @@ class VehicleDetailScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
             onPressed: () => showMileageSheet(context, vehicle),
-            icon: const Icon(Icons.speed),
+            icon: const AppIconView.mono(AppIcon.gauge),
             label: Text(l10n.updateMileage),
           ),
           if (!selected) ...[
@@ -128,7 +129,7 @@ class VehicleDetailScreen extends StatelessWidget {
                   ),
                 );
               },
-              icon: const Icon(Icons.check_circle_outline),
+              icon: const AppIconView(AppIcon.success),
               label: Text(l10n.setAsSelected),
             ),
           ],
@@ -136,9 +137,9 @@ class VehicleDetailScreen extends StatelessWidget {
           GlassCard(
             clipBehavior: Clip.antiAlias,
             child: ListTile(
-              leading: const Icon(Icons.build_circle_outlined),
+              leading: const AppIconView(AppIcon.toolbox),
               title: Text(l10n.vehicleMaintenance),
-              trailing: const Icon(Icons.chevron_right),
+              trailing: const AppIconView(AppIcon.chevronForward),
               onTap: () => openMaintenance(context, vehicle.id),
             ),
           ),

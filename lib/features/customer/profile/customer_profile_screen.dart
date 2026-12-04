@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../../settings/settings_screen.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Car-owner profile: fictional account summary plus demo settings.
 class CustomerProfileScreen extends StatelessWidget {
@@ -16,7 +16,6 @@ class CustomerProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final owner = DemoScope.of(context).data.carOwner;
-    final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -30,10 +29,9 @@ class CustomerProfileScreen extends StatelessWidget {
           SurfaceCard(
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 24,
-                  backgroundColor: colors.surfaceNested,
-                  child: Icon(Icons.person, color: colors.emphasis),
+                const SizedBox.square(
+                  dimension: 48,
+                  child: Center(child: AppIconView(AppIcon.profile)),
                 ),
                 const SizedBox(width: AppSpacing.lg),
                 Expanded(

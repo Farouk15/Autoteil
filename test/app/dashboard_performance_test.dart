@@ -1,11 +1,13 @@
 import 'package:autoteil/demo/data/demo_seed_data.dart';
 import 'package:autoteil/demo/logic/business_metrics.dart';
 import 'package:autoteil/demo/logic/period_comparison.dart';
+import 'package:autoteil/core/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show NumberFormat;
 
 import '../helpers/pump_demo_app.dart';
+import '../helpers/app_icon_finder.dart';
 
 /// Tall phone so the whole lazily built dashboard is laid out.
 const _tallPhone = Size(360, 2600);
@@ -145,7 +147,7 @@ void main() {
               await tester.pumpAndSettle();
               expect(tester.takeException(), isNull);
             }
-            await _tap(tester, find.byIcon(Icons.table_rows_outlined));
+            await _tap(tester, findAppIcon(AppIcon.table));
             expect(find.byType(Table), findsOneWidget);
             expect(tester.takeException(), isNull);
           });

@@ -18,6 +18,7 @@ import '../shared/business_labels.dart';
 import '../reports/reports_screen.dart';
 import 'performance_section.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Business dashboard for service centers and parts stores (a store shows
 /// products instead of customers). Every figure is derived from local invoices
@@ -92,14 +93,14 @@ class _ServiceCenterDashboardScreenState
               MetricCard(
                 label: l10n.metricInvoices,
                 value: AppFormat.integer(periodInvoices.length, format.locale),
-                icon: Icons.receipt_long_outlined,
+                icon: AppIcon.invoice,
               ),
               // Stores have no customer records; show the product count.
               if (business.type == BusinessType.partsStore)
                 MetricCard(
                   label: l10n.metricProducts,
                   value: AppFormat.integer(products.length, format.locale),
-                  icon: Icons.inventory_2_outlined,
+                  icon: AppIcon.inventory,
                 )
               else
                 MetricCard(
@@ -108,12 +109,12 @@ class _ServiceCenterDashboardScreenState
                     data.customersOf(business.id).length,
                     format.locale,
                   ),
-                  icon: Icons.people_outline,
+                  icon: AppIcon.customers,
                 ),
               MetricCard(
                 label: l10n.metricLowStock,
                 value: AppFormat.integer(lowStock.length, format.locale),
-                icon: Icons.warning_amber_rounded,
+                icon: AppIcon.warning,
                 highlight: lowStock.isEmpty ? colors.success : colors.warning,
               ),
             ],
@@ -181,12 +182,12 @@ class _DashboardActions extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final invoice = FilledButton.icon(
       onPressed: () => openCreateInvoice(context, businessId: businessId),
-      icon: const Icon(Icons.add),
+      icon: const AppIconView.mono(AppIcon.add),
       label: Text(l10n.newDemoInvoice),
     );
     final reports = OutlinedButton.icon(
       onPressed: () => openReports(context, businessId: businessId),
-      icon: const Icon(Icons.bar_chart_outlined),
+      icon: const AppIconView(AppIcon.reports),
       label: Text(l10n.navReports),
     );
     return LayoutBuilder(
@@ -225,12 +226,9 @@ class _BranchHeader extends StatelessWidget {
         StatusBadge(
           label: '${l10n.labelBranch}: ${l10n.demoBranchName}',
           tone: StatusTone.info,
-          icon: Icons.store_mall_directory_outlined,
+          icon: AppIcon.branch,
         ),
-        StatusBadge(
-          label: business.area.of(context),
-          icon: Icons.place_outlined,
-        ),
+        StatusBadge(label: business.area.of(context), icon: AppIcon.place),
       ],
     );
   }

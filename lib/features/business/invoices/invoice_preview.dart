@@ -10,6 +10,7 @@ import '../../../demo/models/demo_invoice.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Readable invoice preview, clearly labelled as a demo, not a tax invoice
 /// (DEMO_SCOPE.md §5.5).
@@ -57,8 +58,8 @@ class InvoicePreview extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
-                  Icons.info_outline,
+                AppIconView(
+                  AppIcon.info,
                   size: AppSizes.iconSm,
                   color: colors.warning,
                 ),
@@ -170,7 +171,7 @@ class InvoiceListTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return ListTile(
       onTap: onTap,
-      leading: const Icon(Icons.receipt_long_outlined),
+      leading: const AppIconView(AppIcon.invoice),
       title: Text(invoice.customerName.of(context)),
       subtitle: Text(
         '${invoice.number} · ${format.date(invoice.issuedAt)}',

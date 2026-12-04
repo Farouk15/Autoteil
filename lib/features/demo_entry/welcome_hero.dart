@@ -6,6 +6,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/glass_backdrop.dart';
+import '../../core/icons/app_icon.dart';
 
 /// Cinematic welcome hero: headline above a full-width car photo that melts
 /// into the canvas. Follows the app theme (light or dark).
@@ -273,7 +274,7 @@ class _HeroCopy extends StatelessWidget {
       start: 0.3,
       child: FilledButton.icon(
         onPressed: onGetStarted,
-        icon: const Icon(Icons.arrow_downward_rounded, size: AppSizes.iconSm),
+        icon: const AppIconView.mono(AppIcon.arrowDown, size: AppSizes.iconSm),
         label: Text(l10n.heroCta),
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),

@@ -14,6 +14,7 @@ import '../../../demo/state/demo_controller.dart';
 import '../shared/business_labels.dart';
 import 'product_detail_screen.dart';
 import 'product_form_screen.dart';
+import '../../../core/icons/app_icon.dart';
 
 void openProduct(BuildContext context, DemoProduct product) {
   Navigator.of(context).push(
@@ -69,12 +70,12 @@ class _InventoryScreenState extends State<InventoryScreen> {
             builder: (_) => ProductFormScreen(businessId: widget.businessId),
           ),
         ),
-        icon: const Icon(Icons.add),
+        icon: const AppIconView.mono(AppIcon.add),
         label: Text(l10n.addProduct),
       ),
       body: all.isEmpty
           ? EmptyState(
-              icon: Icons.inventory_2_outlined,
+              icon: AppIcon.inventory,
               title: l10n.noProductsTitle,
               message: l10n.noProductsBody,
             )
@@ -105,7 +106,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.xl),
                     child: EmptyState(
-                      icon: Icons.search_off,
+                      icon: AppIcon.noResults,
                       title: l10n.noResultsTitle,
                       message: l10n.noResultsBody,
                     ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../icons/app_icon.dart';
 import '../motion/app_motion.dart';
 import '../motion/motion_widgets.dart';
 import 'app_colors.dart';
@@ -198,9 +199,11 @@ abstract final class AppTheme {
         checkmarkColor: c.accentForeground,
       ),
       iconTheme: IconThemeData(color: c.textPrimary),
+      // No pill behind the selected icon: selection shows through the
+      // vivid icon, the bolder label and the pop-in (DESIGN.md §2.6).
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.activeIndicator,
+        indicatorColor: AppPalette.transparentBlack,
         surfaceTintColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
@@ -223,7 +226,7 @@ abstract final class AppTheme {
       ),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: c.surface,
-        indicatorColor: c.activeIndicator,
+        useIndicator: false,
         selectedIconTheme: IconThemeData(color: c.accentForeground),
         unselectedIconTheme: IconThemeData(color: c.textSecondary),
         selectedLabelTextStyle: TextStyle(
@@ -252,6 +255,14 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.card),
         ),
+      ),
+      // App bar back/close buttons use the bundled icon set (mirrored in
+      // RTL like the Material back arrow).
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (context) =>
+            const AppIconView.mono(AppIcon.back),
+        closeButtonIconBuilder: (context) =>
+            const AppIconView.mono(AppIcon.close),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

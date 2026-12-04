@@ -16,6 +16,7 @@ import '../shared/customer_labels.dart';
 import 'part_card.dart';
 import 'store_detail_screen.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Product details for one store listing. The store is contacted directly
 /// (simulated); there is no cart, order or price comparison.
@@ -47,7 +48,7 @@ class PartDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.inventory_2_outlined,
+          icon: AppIcon.inventory,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),
@@ -103,10 +104,10 @@ class PartDetailScreen extends StatelessWidget {
             GlassCard(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
-                leading: const Icon(Icons.storefront_outlined),
+                leading: const AppIconView(AppIcon.store),
                 title: Text(store.name),
                 subtitle: Text(store.area.of(context)),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const AppIconView(AppIcon.chevronForward),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => StoreDetailScreen(businessId: store.id),
@@ -118,7 +119,7 @@ class PartDetailScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           FilledButton.icon(
             onPressed: () => showContactSheet(context, store),
-            icon: const Icon(Icons.call_outlined),
+            icon: const AppIconView.mono(AppIcon.call),
             label: Text(l10n.contactAction),
           ),
           const SizedBox(height: AppSpacing.md),

@@ -10,6 +10,7 @@ import '../../core/widgets/demo_badge.dart';
 import '../../core/widgets/layout.dart';
 import '../../demo/state/demo_controller.dart';
 import '../../core/widgets/glass_card.dart';
+import '../../core/icons/app_icon.dart';
 
 /// Standalone settings page (used from the business "More" tab).
 class SettingsScreen extends StatelessWidget {
@@ -89,12 +90,12 @@ class SettingsSections extends StatelessWidget {
                 segments: [
                   ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: const Icon(Icons.dark_mode_outlined),
+                    icon: const AppIconView(AppIcon.darkMode),
                     label: Text(l10n.themeDark),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
-                    icon: const Icon(Icons.light_mode_outlined),
+                    icon: const AppIconView(AppIcon.lightMode),
                     label: Text(l10n.themeLight),
                   ),
                 ],
@@ -110,15 +111,15 @@ class SettingsSections extends StatelessWidget {
           child: Column(
             children: [
               ListTile(
-                leading: const Icon(Icons.swap_horiz),
+                leading: const AppIconView(AppIcon.swap),
                 title: Text(l10n.switchRole),
                 subtitle: Text(l10n.switchRoleSubtitle),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const AppIconView(AppIcon.chevronForward),
                 onTap: () => AppRoutes.switchRole(context),
               ),
               const Divider(),
               ListTile(
-                leading: Icon(Icons.restart_alt, color: colors.error),
+                leading: AppIconView(AppIcon.reset, color: colors.error),
                 title: Text(
                   l10n.resetDemoData,
                   style: TextStyle(color: colors.error),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../icons/app_icon.dart';
 
 enum StatusTone {
   neutral,
@@ -32,7 +33,7 @@ class StatusBadge extends StatelessWidget {
 
   final String label;
   final StatusTone tone;
-  final IconData? icon;
+  final AppIcon? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -51,8 +52,8 @@ class StatusBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 14, color: color),
+          if (icon case final icon?) ...[
+            AppIconView(icon, size: 14, color: color),
             const SizedBox(width: AppSpacing.xs),
           ],
           Flexible(

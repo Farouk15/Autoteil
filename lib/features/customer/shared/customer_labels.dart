@@ -6,6 +6,7 @@ import '../../../core/widgets/status_badge.dart';
 import '../../../demo/logic/discovery_search.dart';
 import '../../../demo/models/demo_catalog.dart';
 import '../../../demo/models/demo_maintenance.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Label and tone for a maintenance status (icon + text, never colour only).
 class MaintenanceStatusBadge extends StatelessWidget {
@@ -25,11 +26,11 @@ class MaintenanceStatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final (label, icon) = switch (status) {
-      MaintenanceStatus.ok => (l10n.statusOk, Icons.check_circle_outline),
-      MaintenanceStatus.upcoming => (l10n.statusUpcoming, Icons.schedule),
-      MaintenanceStatus.due => (l10n.statusDue, Icons.warning_amber_rounded),
-      MaintenanceStatus.overdue => (l10n.statusOverdue, Icons.error_outline),
-      MaintenanceStatus.unknown => (l10n.statusUnknown, Icons.help_outline),
+      MaintenanceStatus.ok => (l10n.statusOk, AppIcon.success),
+      MaintenanceStatus.upcoming => (l10n.statusUpcoming, AppIcon.schedule),
+      MaintenanceStatus.due => (l10n.statusDue, AppIcon.warning),
+      MaintenanceStatus.overdue => (l10n.statusOverdue, AppIcon.error),
+      MaintenanceStatus.unknown => (l10n.statusUnknown, AppIcon.help),
     };
     return StatusBadge(label: label, tone: toneOf(status), icon: icon);
   }
@@ -48,20 +49,20 @@ class AvailabilityBadge extends StatelessWidget {
       return StatusBadge(
         label: l10n.availabilityOut,
         tone: StatusTone.error,
-        icon: Icons.remove_shopping_cart_outlined,
+        icon: AppIcon.outOfStock,
       );
     }
     if (product.isLowStock) {
       return StatusBadge(
         label: l10n.availabilityLimited,
         tone: StatusTone.warning,
-        icon: Icons.inventory_outlined,
+        icon: AppIcon.availability,
       );
     }
     return StatusBadge(
       label: l10n.availabilityIn,
       tone: StatusTone.success,
-      icon: Icons.inventory_2_outlined,
+      icon: AppIcon.inventory,
     );
   }
 }

@@ -10,6 +10,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'access_request_card.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Sample in-app reminders. Opening the screen marks them read locally.
 /// No real push notifications exist in the demo.
@@ -75,10 +76,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   for (final (i, n) in notifications.indexed) ...[
                     if (i > 0) const Divider(),
                     ListTile(
-                      leading: Icon(
+                      leading: AppIconView(
                         _unreadOnOpen.contains(n.id)
-                            ? Icons.notifications_active_outlined
-                            : Icons.notifications_none,
+                            ? AppIcon.notificationsActive
+                            : AppIcon.notificationsNone,
                       ),
                       title: Text(
                         n.title.of(context),

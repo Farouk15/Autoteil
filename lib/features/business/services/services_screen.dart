@@ -13,6 +13,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../shared/business_labels.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Service catalog with fixed and variable prices. No booking.
 class ServicesScreen extends StatelessWidget {
@@ -41,12 +42,12 @@ class ServicesScreen extends StatelessWidget {
         // Several tabs keep a FAB alive in the IndexedStack; avoid hero clashes.
         heroTag: null,
         onPressed: () => _openForm(context),
-        icon: const Icon(Icons.add),
+        icon: const AppIconView.mono(AppIcon.add),
         label: Text(l10n.addService),
       ),
       body: services.isEmpty
           ? EmptyState(
-              icon: Icons.handyman_outlined,
+              icon: AppIcon.service,
               title: l10n.noServicesTitle,
               message: l10n.noServicesBody,
             )

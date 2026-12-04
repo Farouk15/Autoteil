@@ -34,8 +34,8 @@ abstract final class AppSizes {
   /// Backdrop blur of glass cards (Gaussian sigma, logical px).
   static const double glassBlur = 25;
 
-  /// Vehicle brand logo: plate diameter and the area it is centred in.
-  static const double brandLogoPlate = 80;
+  /// Vehicle brand logo: its size and the area it is centred in.
+  static const double brandLogoSize = 80;
   static const double brandLogoArea = 104;
 
   /// Maximum width of phone-style content on tablets/desktop/web.

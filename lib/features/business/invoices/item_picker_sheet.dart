@@ -7,6 +7,7 @@ import '../../../core/widgets/search_field.dart';
 import '../../../demo/models/demo_catalog.dart';
 import '../../../demo/models/localized_text.dart';
 import '../shared/business_labels.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Bottom sheet listing services; resolves to the chosen service.
 Future<DemoService?> pickService(
@@ -21,7 +22,7 @@ Future<DemoService?> pickService(
     items: services,
     matches: (s, q) => s.name.matches(q),
     tile: (context, s) => ListTile(
-      leading: const Icon(Icons.handyman_outlined),
+      leading: const AppIconView(AppIcon.service),
       title: Text(s.name.of(context)),
       subtitle: Text(pricingLabel(l10n, s.pricingType)),
       trailing: Text(servicePriceText(context, s)),
@@ -50,7 +51,7 @@ Future<DemoProduct?> pickProduct(
       final format = AppFormat.of(context);
       return ListTile(
         enabled: free > 0,
-        leading: const Icon(Icons.settings_input_component_outlined),
+        leading: const AppIconView(AppIcon.parts),
         title: Text(p.name.of(context)),
         subtitle: Text(
           '${p.brand} · ${conditionLabel(l10n, p.condition)} · '

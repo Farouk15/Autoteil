@@ -92,12 +92,22 @@ abstract final class AppPalette {
   static const lightWheelGlow = Color(0x47D41475); // hotPinkDeep, 28%
   static const darkWheelGlow = Color(0x66D41475); // hotPinkDeep, 40%
 
+  // Vivid icon gradients (DESIGN.md §2.6), same in light and dark. Hot
+  // Pink leads (core and vehicles); blue, orange, purple and teal mark the
+  // other feature groups. Each end colour is the darker one, so icons keep
+  // their shape on the light canvas.
+  static const iconBlueStart = Color(0xFF4C9DFF);
+  static const iconBlueEnd = Color(0xFF2563EB);
+  static const iconOrangeStart = Color(0xFFFFA63D);
+  static const iconOrangeEnd = Color(0xFFF2620F);
+  static const iconPurpleStart = Color(0xFFA970FF);
+  static const iconPurpleEnd = Color(0xFF6D3FE0);
+  static const iconTealStart = Color(0xFF2DD4BF);
+  static const iconTealEnd = Color(0xFF0D9488);
+
   // Alpha masks (not visible colours) for fades.
   static const transparentBlack = Color(0x00000000);
   static const opaqueBlack = Color(0xFF000000);
-
-  /// Light plate behind car brand logos so dark logos read in dark mode.
-  static const brandLogoPlate = white;
 }
 
 /// Semantic colours exposed to widgets through the theme.

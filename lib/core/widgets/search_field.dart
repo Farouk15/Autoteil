@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
+import '../icons/app_icon.dart';
 
 /// Standard search input; calls [onChanged] on every keystroke so lists can
 /// filter local demo data immediately.
@@ -48,12 +49,12 @@ class _AppSearchFieldState extends State<AppSearchField> {
         },
         decoration: InputDecoration(
           hintText: widget.hintText,
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const AppIconView(AppIcon.search),
           contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           suffixIcon: _controller.text.isEmpty
               ? null
               : IconButton(
-                  icon: const Icon(Icons.close),
+                  icon: const AppIconView(AppIcon.close),
                   tooltip:
                       widget.clearTooltip ??
                       MaterialLocalizations.of(context).deleteButtonTooltip,

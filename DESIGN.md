@@ -60,8 +60,9 @@ quality, trust and simplicity. It must not look like a racing game.
 
 Usage rules: reserve Racing Red for primary actions, active/selected
 states and important highlights, never ordinary descriptive text.
-Decorative icons, charts and avatars use the neutral `emphasis` token
-(graphite in light, silver in dark). All values live only in
+Charts and avatars use the neutral `emphasis` token (graphite in
+light, silver in dark); feature icons use the vivid icon gradients of
+§2.6. All values live only in
 `lib/core/theme/app_colors.dart`.
 
 Brand gradients (product-owner decisions, 2026-12-03): Black, Racing
@@ -97,8 +98,9 @@ widgets only, no screen redesign:
 -   The welcome hero and its app bar follow the app theme: light canvas
     in light mode, Graphite Black in dark mode. Its headline warms into
     Hot Pink Deep (light) or Hot Pink (dark).
--   Selected navigation items and chips use a pink `activeIndicator`
-    tint; their icon stays Racing Red.
+-   Selected chips use a pink `activeIndicator` tint. Navigation has no
+    indicator pill: the selected icon shows in its vivid gradient (§2.6)
+    with a bolder label, unselected ones in the neutral theme colour.
 -   Blur uses `BackdropFilter.grouped` under one `BackdropGroup` per
     page (`GlassBackdrop`), so all cards on a page share a single
     backdrop read. Use `GlassCard`, never a bare `Card`, for new cards.
@@ -181,6 +183,56 @@ Tokens live in `lib/core/motion/app_motion.dart`; reusable widgets in
     to its end state, and loops (wheel, shimmer) stand still.
 -   Not animated, on purpose: static text, form fields, financial values
     other than mileage. Nothing animates just because it can.
+
+### 2.6 Iconography
+
+Decided 2026-12-04; replaces Material Icons throughout the app.
+
+-   Set: Phosphor Icons (MIT), from Iconify (prefix `ph`). Duotone is used
+    for feature and status icons, Bold for small utility glyphs
+    (chevrons, plus/minus, close, search, filters).
+-   Bundled, not fetched: `tool/icons/generate_app_icons.dart` pulls only
+    the icons listed there into `lib/core/icons/app_icons.g.dart`
+    (`AppIcon` enum, about 70 icons). Rendered with `flutter_svg`. The
+    Phosphor licence is registered on the app's licences page.
+-   One widget: `AppIconView(AppIcon.x)` replaces `Icon`; no screen
+    uses Material `Icons` directly. App bar back and close buttons use it
+    through `actionIconTheme`.
+-   Vivid feature icons: duotone in a diagonal gradient of their group,
+    with the fill layer at 45%.
+    -   Hot Pink (#FF2D8D to #D41475): home, vehicles, garage, mileage,
+        dashboard, profile, notifications, edit.
+    -   Blue: service centers, services, places and map, customers,
+        search results, language.
+    -   Orange: spare parts, inventory, stores, ratings, light mode.
+    -   Purple: invoices, payments, savings, reports, settings, dark
+        mode.
+    -   Teal: service history, records, calling.
+-   Mono icons take the given or surrounding colour: status icons
+    (success, warning, error, info and similar) keep their status tone,
+    so meaning never rides on decoration. Glyphs follow the text colour.
+    Icons on filled pink buttons and FABs are white. Unselected
+    navigation icons are neutral. Disabled (faded) contexts fall back to
+    mono.
+-   RTL: directional icons (chevron, back arrow, trend arrows, list view,
+    help) mirror like their Material originals; all others keep their
+    drawing.
+-   Animated icons: the selected navigation icon pops in (§2.5). The
+    home notifications bell swings once (0°, 18°, −15°, 11°, −7°, 3°, 0°
+    over 760 ms) when unread items appear or their count grows. Nothing
+    loops, and reduced motion turns both off.
+-   No decoration around icons (decided 2026-12-04): icons sit directly
+    on the existing background. No circles, plates, tinted tiles,
+    avatars, indicator pills, outlined icon buttons, glows, halos or
+    shadows. Icons keep their size and slot, so alignment doesn't
+    change.
+    -   The brand logo (or its monogram, in the text colour) sits on the
+        card.
+    -   Map pins are the service-center icon itself: vivid when idle,
+        brand colour and larger when selected.
+    -   Still allowed, because they carry information or are controls:
+        status badges (pills around text), the unread-count dot, buttons
+        and FABs, the map controls panel and the "you are here" dot.
 
 ## 3. Layout and components
 

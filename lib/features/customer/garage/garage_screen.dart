@@ -12,6 +12,7 @@ import '../../../demo/state/demo_controller.dart';
 import 'vehicle_detail_screen.dart';
 import '../../../core/brand_logos/vehicle_showcase.dart';
 import 'vehicle_form_screen.dart';
+import '../../../core/icons/app_icon.dart';
 
 void openVehicle(BuildContext context, String vehicleId) {
   Navigator.of(context).push(
@@ -45,12 +46,12 @@ class GarageScreen extends StatelessWidget {
         onPressed: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const VehicleFormScreen()),
         ),
-        icon: const Icon(Icons.add),
+        icon: const AppIconView.mono(AppIcon.add),
         label: Text(l10n.addVehicle),
       ),
       body: vehicles.isEmpty
           ? EmptyState(
-              icon: Icons.directions_car_outlined,
+              icon: AppIcon.car,
               title: l10n.noVehiclesTitle,
               message: l10n.noVehiclesBody,
             )
@@ -105,7 +106,9 @@ class VehicleCard extends StatelessWidget {
             make: vehicle.make,
             displayName: vehicle.displayName,
             nameStyle: text.titleMedium,
-            trailing: onTap != null ? const Icon(Icons.chevron_right) : null,
+            trailing: onTap != null
+                ? const AppIconView(AppIcon.chevronForward)
+                : null,
           ),
           Text(
             '${vehicle.year} · ${vehicle.engineDisplacement} · '
@@ -134,7 +137,7 @@ class VehicleCard extends StatelessWidget {
                         child: StatusBadge(
                           label: l10n.vehicleSelectedBadge,
                           tone: StatusTone.info,
-                          icon: Icons.check,
+                          icon: AppIcon.check,
                         ),
                       ),
                     )

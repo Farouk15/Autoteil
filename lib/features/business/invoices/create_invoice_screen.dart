@@ -21,6 +21,7 @@ import '../shared/business_labels.dart';
 import 'invoice_screens.dart';
 import 'item_picker_sheet.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Key demo flow: build a mixed service/part invoice and confirm it once.
 /// Leaving before confirmation changes nothing.
@@ -141,12 +142,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   if (!productsOnly)
                     OutlinedButton.icon(
                       onPressed: _addService,
-                      icon: const Icon(Icons.handyman_outlined),
+                      icon: const AppIconView(AppIcon.service),
                       label: Text(l10n.addServiceLine),
                     ),
                   OutlinedButton.icon(
                     onPressed: _addPart,
-                    icon: const Icon(Icons.add_box_outlined),
+                    icon: const AppIconView(AppIcon.addBox),
                     label: Text(l10n.addPartLine),
                   ),
                 ],
@@ -184,7 +185,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               ),
               child: FilledButton.icon(
                 onPressed: _draft.isSaving || _finished ? null : _submit,
-                icon: const Icon(Icons.check),
+                icon: const AppIconView.mono(AppIcon.check),
                 label: Text(
                   _draft.isSaving
                       ? l10n.creatingInvoice
@@ -344,7 +345,7 @@ class _LineCard extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: l10n.actionRemove,
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const AppIconView(AppIcon.delete),
                   onPressed: () => draft.removeLine(index),
                 ),
               ],
@@ -352,9 +353,9 @@ class _LineCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                IconButton.outlined(
+                IconButton(
                   tooltip: l10n.decreaseQuantity,
-                  icon: const Icon(Icons.remove),
+                  icon: const AppIconView(AppIcon.remove),
                   onPressed: line.quantity > 1
                       ? () => draft.setQuantity(index, line.quantity - 1)
                       : null,
@@ -371,9 +372,9 @@ class _LineCard extends StatelessWidget {
                     style: AppTypography.tabular(text.titleMedium),
                   ),
                 ),
-                IconButton.outlined(
+                IconButton(
                   tooltip: l10n.increaseQuantity,
-                  icon: const Icon(Icons.add),
+                  icon: const AppIconView(AppIcon.add),
                   onPressed: limit == null || line.quantity < limit
                       ? () => draft.setQuantity(index, line.quantity + 1)
                       : null,
@@ -471,8 +472,8 @@ class _IssuesCard extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.error_outline,
+                    AppIconView(
+                      AppIcon.error,
                       size: AppSizes.iconSm,
                       color: colors.error,
                     ),

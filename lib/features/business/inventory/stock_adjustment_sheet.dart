@@ -8,6 +8,7 @@ import '../../../demo/logic/demo_inputs.dart';
 import '../../../demo/models/demo_catalog.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Manual stock adjustment with a required reason; stock never goes below
 /// zero (PRD §7.4).
@@ -107,12 +108,12 @@ class _StockAdjustmentFormState extends State<_StockAdjustmentForm> {
                 segments: [
                   ButtonSegment(
                     value: true,
-                    icon: const Icon(Icons.add),
+                    icon: const AppIconView(AppIcon.add),
                     label: Text(l10n.adjustAdd),
                   ),
                   ButtonSegment(
                     value: false,
-                    icon: const Icon(Icons.remove),
+                    icon: const AppIconView(AppIcon.remove),
                     label: Text(l10n.adjustRemove),
                   ),
                 ],

@@ -1,10 +1,12 @@
 import 'package:autoteil/demo/data/demo_seed_data.dart';
 import 'package:autoteil/features/business/reports/reports_screen.dart';
 import 'package:autoteil/features/customer/garage/garage_screen.dart';
+import 'package:autoteil/core/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_demo_app.dart';
+import '../helpers/app_icon_finder.dart';
 
 /// Role cards on the selector, in order: car owner, center, store.
 Future<void> _enterRole(WidgetTester tester, int role) async {
@@ -134,7 +136,7 @@ void main() {
           // Car owner home and the pushed garage.
           await _enterRole(tester, 0);
           expect(tester.takeException(), isNull);
-          final garage = find.byIcon(Icons.garage_outlined);
+          final garage = findAppIcon(AppIcon.garage);
           await _tap(tester, garage);
           expect(find.byType(GarageScreen), findsOneWidget);
           expect(tester.takeException(), isNull);
@@ -153,7 +155,7 @@ void main() {
           for (final role in [1, 2]) {
             await _enterRole(tester, role);
             expect(tester.takeException(), isNull);
-            await _tap(tester, find.byIcon(Icons.bar_chart_outlined).first);
+            await _tap(tester, findAppIcon(AppIcon.reports).first);
             expect(find.byType(ReportsScreen), findsOneWidget);
             expect(tester.takeException(), isNull);
             await _back(tester);

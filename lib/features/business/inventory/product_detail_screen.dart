@@ -11,6 +11,7 @@ import '../shared/business_labels.dart';
 import 'product_form_screen.dart';
 import 'stock_adjustment_sheet.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   const ProductDetailScreen({super.key, required this.productId});
@@ -36,7 +37,7 @@ class ProductDetailScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: l10n.editProduct,
-            icon: const Icon(Icons.edit_outlined),
+            icon: const AppIconView(AppIcon.edit),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => ProductFormScreen(
@@ -114,7 +115,7 @@ class ProductDetailScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           FilledButton.icon(
             onPressed: () => showStockAdjustmentSheet(context, product),
-            icon: const Icon(Icons.tune),
+            icon: const AppIconView.mono(AppIcon.filters),
             label: Text(l10n.adjustStock),
           ),
           SectionHeader(l10n.stockAdjustments),
@@ -128,10 +129,10 @@ class ProductDetailScreen extends StatelessWidget {
                   for (var i = 0; i < adjustments.length; i++) ...[
                     if (i > 0) const Divider(),
                     ListTile(
-                      leading: Icon(
+                      leading: AppIconView(
                         adjustments[i].quantityDelta > 0
-                            ? Icons.add_circle_outline
-                            : Icons.remove_circle_outline,
+                            ? AppIcon.addCircle
+                            : AppIcon.removeCircle,
                       ),
                       title: Text(adjustments[i].reason),
                       subtitle: Text(format.date(adjustments[i].createdAt)),

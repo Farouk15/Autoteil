@@ -12,6 +12,7 @@ import '../../../demo/state/demo_controller.dart';
 import '../../business/shared/business_labels.dart';
 import '../shared/contact_sheet.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Service-center details: contact placeholder, hours, supported brands,
 /// specialties and services with indicative demo prices. No booking.
@@ -30,7 +31,7 @@ class CenterDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.store_outlined,
+          icon: AppIcon.store,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),
@@ -46,7 +47,7 @@ class CenterDetailScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
             onPressed: () => showContactSheet(context, center),
-            icon: const Icon(Icons.call_outlined),
+            icon: const AppIconView.mono(AppIcon.call),
             label: Text(l10n.contactAction),
           ),
           const SizedBox(height: AppSpacing.lg),

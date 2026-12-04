@@ -97,55 +97,27 @@ class BrandLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = AutoTeilColors.of(context);
     return Semantics(
       label: make,
       image: true,
       excludeSemantics: true,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Soft pink glow behind the plate (glassmorphism accent).
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  radius: 0.5,
-                  colors: [
-                    colors.ambientGlow,
-                    colors.ambientGlow.withValues(alpha: 0),
-                  ],
-                ),
-              ),
+      // The logo sits directly on the card: no plate, ring, glow or shadow.
+      // Same footprint as before, so layouts don't move.
+      child: Center(
+        child: Container(
+          width: AppSizes.brandLogoSize,
+          height: AppSizes.brandLogoSize,
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: FutureBuilder<BrandLogoResolver>(
+            future: BrandLogos.resolver(DefaultAssetBundle.of(context)),
+            // Skeleton while the asset list loads, then a cross-fade to
+            // the logo (or its monogram).
+            builder: (context, snapshot) => AnimatedSwitcher(
+              duration: AppMotion.of(context, AppMotion.short),
+              child: _logoContent(make, snapshot),
             ),
           ),
-          Container(
-            width: AppSizes.brandLogoPlate,
-            height: AppSizes.brandLogoPlate,
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppPalette.brandLogoPlate,
-              border: Border.all(color: colors.glassEdgeHighlight),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.glassShadow,
-                  blurRadius: AppSpacing.lg,
-                  offset: const Offset(0, AppSpacing.xs),
-                ),
-              ],
-            ),
-            child: FutureBuilder<BrandLogoResolver>(
-              future: BrandLogos.resolver(DefaultAssetBundle.of(context)),
-              // Skeleton while the asset list loads, then a cross-fade to
-              // the logo (or its monogram).
-              builder: (context, snapshot) => AnimatedSwitcher(
-                duration: AppMotion.of(context, AppMotion.short),
-                child: _logoContent(make, snapshot),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -185,12 +157,12 @@ class _Monogram extends StatelessWidget {
         child: Text(
           BrandLogoResolver.monogram(make),
           textDirection: TextDirection.ltr,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Inter',
             fontWeight: FontWeight.w700,
             fontSize: 22,
             letterSpacing: 0.5,
-            color: AppPalette.graphiteBlack,
+            color: AutoTeilColors.of(context).textPrimary,
           ),
         ),
       ),

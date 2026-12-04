@@ -10,6 +10,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
 import '../shared/contact_sheet.dart';
 import 'part_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Customer view of a fictional parts store: details, simulated contact and
 /// its listed products.
@@ -36,7 +37,7 @@ class StoreDetailScreen extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(),
         body: EmptyState(
-          icon: Icons.storefront_outlined,
+          icon: AppIcon.store,
           title: l10n.noResultsTitle,
           message: l10n.noResultsBody,
         ),
@@ -66,7 +67,7 @@ class StoreDetailScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           FilledButton.icon(
             onPressed: () => showContactSheet(context, store),
-            icon: const Icon(Icons.call_outlined),
+            icon: const AppIconView.mono(AppIcon.call),
             label: Text(l10n.contactAction),
           ),
           const SizedBox(height: AppSpacing.lg),

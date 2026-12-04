@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'glass_card.dart';
+import '../icons/app_icon.dart';
 
 /// KPI tile: icon, label and a prominent tabular value.
 class MetricCard extends StatelessWidget {
@@ -17,14 +17,13 @@ class MetricCard extends StatelessWidget {
 
   final String label;
   final String value;
-  final IconData icon;
+  final AppIcon icon;
 
   /// Optional accent colour for the icon (e.g. warning for low stock).
   final Color? highlight;
 
   @override
   Widget build(BuildContext context) {
-    final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
     return Semantics(
       label: '$label: $value',
@@ -36,10 +35,11 @@ class MetricCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
+              AppIconView(
                 icon,
                 size: AppSizes.iconMd,
-                color: highlight ?? colors.emphasis,
+                // Status highlight (e.g. low stock) wins over the vivid icon.
+                color: highlight,
               ),
               const SizedBox(height: AppSpacing.sm),
               Text(

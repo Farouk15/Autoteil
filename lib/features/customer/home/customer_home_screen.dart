@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/motion/motion_widgets.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/autoteil_wordmark.dart';
 import '../../../core/widgets/inline_notice.dart';
@@ -19,6 +19,7 @@ import '../maintenance/maintenance_widgets.dart';
 import '../notifications/notifications_screen.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/brand_logos/vehicle_showcase.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Customer bottom-navigation tabs, in order (Garage opens from Home).
 enum CustomerTab { home, centers, parts, profile }
@@ -69,7 +70,10 @@ class CustomerHomeScreen extends StatelessWidget {
             icon: Badge(
               isLabelVisible: unread > 0,
               label: Text(AppFormat.integer(unread, format.locale)),
-              child: const Icon(Icons.notifications_outlined),
+              child: BellSwing(
+                unread: unread,
+                child: const AppIconView(AppIcon.notifications),
+              ),
             ),
           ),
         ],
@@ -93,7 +97,7 @@ class CustomerHomeScreen extends StatelessWidget {
           // it is no longer a bottom-navigation tab.
           FilledButton.icon(
             onPressed: () => openGarage(context),
-            icon: const Icon(Icons.garage_outlined),
+            icon: const AppIconView.mono(AppIcon.garage),
             label: Text(l10n.myGarage),
           ),
           const SizedBox(height: AppSpacing.lg),
@@ -102,14 +106,14 @@ class CustomerHomeScreen extends StatelessWidget {
               MetricCard(
                 label: l10n.homeSpendingThisYear,
                 value: format.money(OwnerSpending.thisYear(records, now)),
-                icon: Icons.payments_outlined,
+                icon: AppIcon.payments,
               ),
               MetricCard(
                 label: l10n.homeSpendingSinceJoining,
                 value: format.money(
                   OwnerSpending.sinceJoining(records, owner.joinedAt),
                 ),
-                icon: Icons.savings_outlined,
+                icon: AppIcon.savings,
               ),
             ],
           ),
@@ -162,13 +166,13 @@ class _Shortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    Widget item(IconData icon, String label, VoidCallback? onTap) => SizedBox(
+    Widget item(AppIcon icon, String label, VoidCallback? onTap) => SizedBox(
       width: 152,
       child: SurfaceCard(
         onTap: onTap,
         child: Row(
           children: [
-            Icon(icon, color: AutoTeilColors.of(context).emphasis),
+            AppIconView(icon),
             const SizedBox(width: AppSpacing.sm),
             Expanded(child: Text(label)),
           ],
@@ -180,16 +184,12 @@ class _Shortcuts extends StatelessWidget {
       runSpacing: AppSpacing.sm,
       children: [
         item(
-          Icons.build_outlined,
+          AppIcon.serviceCenter,
           l10n.navCenters,
           () => onOpenTab(CustomerTab.centers),
         ),
-        item(
-          Icons.settings_input_component_outlined,
-          l10n.navParts,
-          () => onOpenTab(CustomerTab.parts),
-        ),
-        item(Icons.history, l10n.shortcutHistory, onOpenHistory),
+        item(AppIcon.parts, l10n.navParts, () => onOpenTab(CustomerTab.parts)),
+        item(AppIcon.history, l10n.shortcutHistory, onOpenHistory),
       ],
     );
   }
@@ -216,7 +216,7 @@ class _VehicleSummaryCard extends StatelessWidget {
             make: vehicle.make,
             displayName: vehicle.displayName,
             nameStyle: text.titleLarge,
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const AppIconView(AppIcon.chevronForward),
           ),
           const SizedBox(height: AppSpacing.lg),
           Wrap(

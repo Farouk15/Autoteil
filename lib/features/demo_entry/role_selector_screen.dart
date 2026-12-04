@@ -10,6 +10,7 @@ import '../../core/widgets/glass_backdrop.dart';
 import '../../core/widgets/layout.dart';
 import '../settings/presentation_toggles.dart';
 import 'welcome_hero.dart';
+import '../../core/icons/app_icon.dart';
 
 /// Welcome page: cinematic hero, then one tap into each role. The role cards
 /// are a presentation shortcut, NOT the production authentication flow
@@ -116,21 +117,21 @@ class _RoleSelectorScreenState extends State<RoleSelectorScreen> {
                           const SizedBox(height: AppSpacing.xl),
                           _RoleCard(
                             role: DemoRole.carOwner,
-                            icon: Icons.directions_car_filled_outlined,
+                            icon: AppIcon.car,
                             title: l10n.roleCarOwnerTitle,
                             description: l10n.roleCarOwnerDescription,
                           ),
                           const SizedBox(height: AppSpacing.md),
                           _RoleCard(
                             role: DemoRole.serviceCenter,
-                            icon: Icons.build_circle_outlined,
+                            icon: AppIcon.toolbox,
                             title: l10n.roleServiceCenterTitle,
                             description: l10n.roleServiceCenterDescription,
                           ),
                           const SizedBox(height: AppSpacing.md),
                           _RoleCard(
                             role: DemoRole.partsStore,
-                            icon: Icons.inventory_2_outlined,
+                            icon: AppIcon.inventory,
                             title: l10n.rolePartsStoreTitle,
                             description: l10n.rolePartsStoreDescription,
                           ),
@@ -163,7 +164,7 @@ class _RoleCard extends StatelessWidget {
   });
 
   final DemoRole role;
-  final IconData icon;
+  final AppIcon icon;
   final String title;
   final String description;
 
@@ -179,21 +180,9 @@ class _RoleCard extends StatelessWidget {
         onTap: () => AppRoutes.enterRole(context, role),
         child: Row(
           children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: AlignmentDirectional.topStart,
-                  end: AlignmentDirectional.bottomEnd,
-                  colors: [
-                    for (final c in colors.accentGradient.colors)
-                      c.withValues(alpha: 0.12),
-                  ],
-                ),
-                borderRadius: BorderRadius.circular(AppRadii.control),
-              ),
-              child: Icon(icon, color: colors.accentForeground),
+            SizedBox.square(
+              dimension: 48,
+              child: Center(child: AppIconView(icon)),
             ),
             const SizedBox(width: AppSpacing.lg),
             Expanded(
@@ -207,7 +196,7 @@ class _RoleCard extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            Icon(Icons.chevron_right, color: colors.textSecondary),
+            AppIconView(AppIcon.chevronForward, color: colors.textSecondary),
           ],
         ),
       ),

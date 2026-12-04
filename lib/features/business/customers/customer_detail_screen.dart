@@ -15,6 +15,7 @@ import '../../../demo/state/demo_controller.dart';
 import '../invoices/invoice_preview.dart';
 import '../invoices/invoice_screens.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 class CustomerDetailScreen extends StatelessWidget {
   const CustomerDetailScreen({super.key, required this.customerId});
@@ -61,7 +62,7 @@ class CustomerDetailScreen extends StatelessWidget {
               businessId: customer.businessId,
               customerId: customer.id,
             ),
-            icon: const Icon(Icons.receipt_long_outlined),
+            icon: const AppIconView.mono(AppIcon.invoice),
             label: Text(l10n.createInvoiceForCustomer),
           ),
           SectionHeader(l10n.customerVehicles),
@@ -186,7 +187,7 @@ class _ProtectedHistory extends StatelessWidget {
                 child: StatusBadge(
                   label: pending ? l10n.consentPending : l10n.consentRejected,
                   tone: pending ? StatusTone.warning : StatusTone.error,
-                  icon: pending ? Icons.hourglass_top : Icons.block,
+                  icon: pending ? AppIcon.pending : AppIcon.blocked,
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -194,7 +195,7 @@ class _ProtectedHistory extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.lock_outline, color: colors.textSecondary),
+                AppIconView(AppIcon.locked, color: colors.textSecondary),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
@@ -211,7 +212,7 @@ class _ProtectedHistory extends StatelessWidget {
             else
               OutlinedButton.icon(
                 onPressed: () => _requestAccess(context),
-                icon: const Icon(Icons.verified_user_outlined),
+                icon: const AppIconView(AppIcon.verified),
                 label: Text(l10n.requestAccess),
               ),
           ],
@@ -229,7 +230,7 @@ class _ProtectedHistory extends StatelessWidget {
           child: StatusBadge(
             label: l10n.consentApproved,
             tone: StatusTone.success,
-            icon: Icons.verified_user_outlined,
+            icon: AppIcon.verified,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),

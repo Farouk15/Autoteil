@@ -14,6 +14,7 @@ import '../../../core/widgets/layout.dart';
 import '../../../demo/logic/business_metrics.dart';
 import '../../../demo/logic/period_comparison.dart';
 import '../../../demo/models/demo_invoice.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Dashboard headline: gross sales and gross profit on parts for the
 /// selected period, compared with the previous equivalent period, plus a
@@ -143,10 +144,8 @@ class _PerformanceSectionState extends State<PerformanceSection> {
                   alignment: AlignmentDirectional.centerEnd,
                   child: TextButton.icon(
                     onPressed: () => setState(() => _asTable = !_asTable),
-                    icon: Icon(
-                      _asTable
-                          ? Icons.bar_chart_rounded
-                          : Icons.table_rows_outlined,
+                    icon: AppIconView(
+                      _asTable ? AppIcon.reports : AppIcon.table,
                     ),
                     label: Text(
                       _asTable ? l10n.perfShowChart : l10n.perfShowTable,
@@ -273,27 +272,27 @@ class _ChangePill extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context);
     final (
-      IconData icon,
+      AppIcon icon,
       Color color,
       String label,
     ) = switch (change.direction) {
       ChangeDirection.up => (
-        Icons.arrow_upward_rounded,
+        AppIcon.arrowUp,
         colors.success,
         _percent(change.percent!, locale),
       ),
       ChangeDirection.down => (
-        Icons.arrow_downward_rounded,
+        AppIcon.arrowDown,
         colors.error,
         _percent(change.percent!, locale),
       ),
       ChangeDirection.flat => (
-        Icons.remove_rounded,
+        AppIcon.remove,
         colors.textSecondary,
         l10n.perfNoChange,
       ),
       ChangeDirection.noBaseline => (
-        Icons.remove_rounded,
+        AppIcon.remove,
         colors.textSecondary,
         l10n.perfNoBaseline,
       ),
@@ -312,7 +311,7 @@ class _ChangePill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 14, color: color),
+            AppIconView(icon, size: 14, color: color),
             const SizedBox(width: AppSpacing.xxs),
             Flexible(
               child: Text(
@@ -346,28 +345,25 @@ class _SummaryLine extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = AutoTeilColors.of(context);
     final locale = Localizations.localeOf(context);
-    final (IconData icon, String sentence) = switch (change.direction) {
+    final (AppIcon icon, String sentence) = switch (change.direction) {
       ChangeDirection.up => (
-        Icons.trending_up_rounded,
+        AppIcon.trendUp,
         l10n.perfSummaryUp(_percent(change.percent!, locale), period),
       ),
       ChangeDirection.down => (
-        Icons.trending_down_rounded,
+        AppIcon.trendDown,
         l10n.perfSummaryDown(_percent(change.percent!, locale), period),
       ),
-      ChangeDirection.flat => (
-        Icons.trending_flat_rounded,
-        l10n.perfSummaryFlat(period),
-      ),
+      ChangeDirection.flat => (AppIcon.trendFlat, l10n.perfSummaryFlat(period)),
       ChangeDirection.noBaseline => (
-        Icons.info_outline_rounded,
+        AppIcon.info,
         l10n.perfSummaryNoBaseline(period),
       ),
     };
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: AppSizes.iconSm, color: colors.textSecondary),
+        AppIconView(icon, size: AppSizes.iconSm, color: colors.textSecondary),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(sentence, style: Theme.of(context).textTheme.bodyMedium),

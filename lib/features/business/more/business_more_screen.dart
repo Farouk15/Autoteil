@@ -7,6 +7,7 @@ import '../../settings/settings_screen.dart';
 import '../services/services_screen.dart';
 import '../shared/business_labels.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// Secondary business modules. Modules from later phases are shown disabled
 /// with the reason, never as dead buttons (DEMO_IMPLEMENTATION.md §9).
@@ -38,9 +39,9 @@ class BusinessMoreScreen extends StatelessWidget {
               children: [
                 if (isCenter) ...[
                   ListTile(
-                    leading: const Icon(Icons.handyman_outlined),
+                    leading: const AppIconView(AppIcon.service),
                     title: Text(l10n.navServices),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const AppIconView(AppIcon.chevronForward),
                     onTap: () => _push(
                       context,
                       const ServicesScreen(businessId: serviceCenterId),
@@ -49,9 +50,9 @@ class BusinessMoreScreen extends StatelessWidget {
                   const Divider(),
                 ],
                 ListTile(
-                  leading: const Icon(Icons.settings_outlined),
+                  leading: const AppIconView(AppIcon.settings),
                   title: Text(l10n.navSettings),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const AppIconView(AppIcon.chevronForward),
                   onTap: () => _push(context, const SettingsScreen()),
                 ),
               ],

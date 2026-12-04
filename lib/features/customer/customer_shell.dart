@@ -7,6 +7,7 @@ import 'centers/centers_screen.dart';
 import 'home/customer_home_screen.dart';
 import 'parts/parts_screen.dart';
 import 'profile/customer_profile_screen.dart';
+import '../../core/icons/app_icon.dart';
 
 /// Car-owner experience with bottom navigation
 /// (Home, Centers, Parts, Profile — DEMO_IMPLEMENTATION.md §5). The garage
@@ -41,23 +42,23 @@ class _CustomerShellState extends State<CustomerShell> {
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: [
             NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const PopInIcon(Icons.home),
+              icon: const AppIconView.mono(AppIcon.home),
+              selectedIcon: const PopInIcon(AppIcon.home),
               label: l10n.navHome,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.build_outlined),
-              selectedIcon: const PopInIcon(Icons.build),
+              icon: const AppIconView.mono(AppIcon.serviceCenter),
+              selectedIcon: const PopInIcon(AppIcon.serviceCenter),
               label: l10n.navCenters,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.settings_input_component_outlined),
-              selectedIcon: const PopInIcon(Icons.settings_input_component),
+              icon: const AppIconView.mono(AppIcon.parts),
+              selectedIcon: const PopInIcon(AppIcon.parts),
               label: l10n.navParts,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const PopInIcon(Icons.person),
+              icon: const AppIconView.mono(AppIcon.profile),
+              selectedIcon: const PopInIcon(AppIcon.profile),
               label: l10n.navProfile,
             ),
           ],

@@ -14,6 +14,7 @@ import '../../../demo/models/localized_text.dart';
 import '../../business/shared/business_labels.dart';
 import '../shared/customer_labels.dart';
 import 'part_detail_screen.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// [preview]: opened from a store's own Storefront preview.
 void openPart(BuildContext context, String productId, {bool preview = false}) {
@@ -35,17 +36,17 @@ class FitmentBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     if (product.isUniversal) {
-      return StatusBadge(label: l10n.universalFit, icon: Icons.all_inclusive);
+      return StatusBadge(label: l10n.universalFit, icon: AppIcon.universal);
     }
     return VehicleFitment.productFits(product, vehicle)
         ? StatusBadge(
             label: l10n.fitsYourVehicle(vehicle.displayName),
             tone: StatusTone.success,
-            icon: Icons.check_circle_outline,
+            icon: AppIcon.success,
           )
         : StatusBadge(
             label: l10n.notListedForVehicle(vehicle.displayName),
-            icon: Icons.help_outline,
+            icon: AppIcon.help,
           );
   }
 }
@@ -134,7 +135,7 @@ class PartCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Row(
               children: [
-                const Icon(Icons.storefront_outlined, size: 16),
+                const AppIconView(AppIcon.store, size: 16),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(

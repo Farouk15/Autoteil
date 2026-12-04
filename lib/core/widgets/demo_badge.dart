@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/generated/app_localizations.dart';
 import 'status_badge.dart';
+import '../icons/app_icon.dart';
 
 /// Small, unobtrusive "Demo mode" indicator (DEMO_SCOPE.md §3).
 class DemoBadge extends StatelessWidget {
@@ -12,7 +13,7 @@ class DemoBadge extends StatelessWidget {
     return StatusBadge(
       label: AppLocalizations.of(context).demoModeLabel,
       tone: StatusTone.warning,
-      icon: Icons.science_outlined,
+      icon: AppIcon.demo,
     );
   }
 }

@@ -14,6 +14,7 @@ import '../../../demo/state/demo_controller.dart';
 import 'create_invoice_screen.dart';
 import 'invoice_preview.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/icons/app_icon.dart';
 
 void openInvoice(BuildContext context, DemoInvoice invoice) {
   Navigator.of(context).push(
@@ -76,12 +77,12 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
         heroTag: null,
         onPressed: () =>
             openCreateInvoice(context, businessId: widget.businessId),
-        icon: const Icon(Icons.add),
+        icon: const AppIconView.mono(AppIcon.add),
         label: Text(l10n.newDemoInvoice),
       ),
       body: all.isEmpty
           ? EmptyState(
-              icon: Icons.receipt_long_outlined,
+              icon: AppIcon.invoice,
               title: l10n.noInvoicesTitle,
               message: l10n.noInvoicesBody,
             )
@@ -96,7 +97,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.xl),
                     child: EmptyState(
-                      icon: Icons.search_off,
+                      icon: AppIcon.noResults,
                       title: l10n.noResultsTitle,
                       message: l10n.noResultsBody,
                     ),
@@ -136,7 +137,7 @@ class InvoiceDetailScreen extends StatelessWidget {
       appBar: AppBar(title: Text(invoice?.number ?? '')),
       body: invoice == null
           ? EmptyState(
-              icon: Icons.receipt_long_outlined,
+              icon: AppIcon.invoice,
               title: AppLocalizations.of(context).noResultsTitle,
               message: AppLocalizations.of(context).noResultsBody,
             )
@@ -168,7 +169,7 @@ class InvoiceSuccessScreen extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.check_circle, color: colors.success, size: 32),
+                AppIconView(AppIcon.success, color: colors.success, size: 32),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(

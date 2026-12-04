@@ -6,10 +6,12 @@ import 'package:autoteil/demo/models/demo_business.dart';
 import 'package:autoteil/features/customer/centers/center_detail_screen.dart';
 import 'package:autoteil/features/customer/centers/centers_map_screen.dart';
 import 'package:autoteil/features/customer/centers/centers_screen.dart';
+import 'package:autoteil/core/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_demo_app.dart';
+import '../helpers/app_icon_finder.dart';
 
 const _cairo = GeoPoint(30.0444, 31.2357);
 
@@ -31,7 +33,7 @@ Future<void> _openCenters(WidgetTester tester) async {
   await tester.tap(
     find.descendant(
       of: find.byType(NavigationBar),
-      matching: find.byIcon(Icons.build_outlined),
+      matching: findAppIcon(AppIcon.serviceCenter),
     ),
   );
   await tester.pumpAndSettle();
@@ -102,7 +104,7 @@ void main() {
     await _tap(tester, _marker('Apex German Auto'));
     final selected = tester.widget<Semantics>(
       find.ancestor(
-        of: find.byWidgetPredicate((w) => w is AnimatedContainer),
+        of: findAppIcon(AppIcon.serviceCenter),
         matching: find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
@@ -255,7 +257,7 @@ void main() {
             harness.settings.setThemeMode(theme);
             await tester.pumpAndSettle();
             await _openCenters(tester);
-            await _tap(tester, find.byIcon(Icons.map_outlined));
+            await _tap(tester, findAppIcon(AppIcon.map));
             expect(tester.takeException(), isNull);
             expect(
               Directionality.of(tester.element(find.byType(CentersMapScreen))),
@@ -269,13 +271,13 @@ void main() {
             // opens its card without overflow.
             for (final id in [DemoIds.apex, DemoIds.nile, DemoIds.prime]) {
               final name = harness.demo.data.businessById(id)!.name;
-              await _tap(tester, find.byIcon(Icons.zoom_out_map));
+              await _tap(tester, findAppIcon(AppIcon.fitAll));
               expect(find.text(name), findsNothing, reason: 'card closed');
               await _tap(tester, _pin(id));
               expect(find.text(name), findsOneWidget, reason: name);
               expect(tester.takeException(), isNull);
             }
-            await _tap(tester, find.byIcon(Icons.storefront_outlined));
+            await _tap(tester, findAppIcon(AppIcon.store));
             expect(find.byType(CenterDetailScreen), findsOneWidget);
           });
         }

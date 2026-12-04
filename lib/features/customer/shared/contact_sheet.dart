@@ -8,6 +8,7 @@ import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../../../demo/models/demo_business.dart';
 import '../../../demo/models/localized_text.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// SIMULATED contact sheet: shows the masked placeholder number and opening
 /// hours. It never dials, messages or opens another app (DEMO_SCOPE.md §4.4).
@@ -91,12 +92,9 @@ class BusinessHeader extends StatelessWidget {
             StatusBadge(
               label: l10n.demoRating(business.rating.toStringAsFixed(1)),
               tone: StatusTone.info,
-              icon: Icons.star_outline,
+              icon: AppIcon.rating,
             ),
-            StatusBadge(
-              label: business.area.of(context),
-              icon: Icons.place_outlined,
-            ),
+            StatusBadge(label: business.area.of(context), icon: AppIcon.place),
           ],
         ),
         if (business.description != null) ...[

@@ -6,6 +6,7 @@ import '../../../core/widgets/inline_notice.dart';
 import '../../../core/widgets/layout.dart';
 import '../../../core/widgets/status_badge.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// A center's pending request to view the owner's service history. The
 /// owner approves or rejects; the shared demo state updates the center's
@@ -61,7 +62,7 @@ class AccessRequestCard extends StatelessWidget {
             child: StatusBadge(
               label: l10n.consentPending,
               tone: StatusTone.warning,
-              icon: Icons.hourglass_top,
+              icon: AppIcon.pending,
             ),
           ),
           const SizedBox(height: AppSpacing.sm),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/app_settings.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/icons/app_icon.dart';
 
 /// App-bar button that switches between English and Arabic.
 class LanguageToggleButton extends StatelessWidget {
@@ -10,7 +11,7 @@ class LanguageToggleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      icon: const Icon(Icons.translate),
+      icon: const AppIconView(AppIcon.language),
       tooltip: AppLocalizations.of(context).changeLanguageTooltip,
       onPressed: () => AppSettingsScope.read(context).toggleLanguage(),
     );
@@ -27,7 +28,7 @@ class ThemeToggleButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final isDark = settings.themeMode == ThemeMode.dark;
     return IconButton(
-      icon: Icon(isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined),
+      icon: AppIconView(isDark ? AppIcon.lightMode : AppIcon.darkMode),
       tooltip: isDark ? l10n.themeLight : l10n.themeDark,
       onPressed: () =>
           settings.setThemeMode(isDark ? ThemeMode.light : ThemeMode.dark),

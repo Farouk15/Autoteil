@@ -10,6 +10,7 @@ import '../../../demo/logic/maintenance_logic.dart';
 import '../../../demo/models/demo_maintenance.dart';
 import '../../../demo/models/localized_text.dart';
 import '../shared/customer_labels.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// One maintenance reminder: name, status, estimated due point and the
 /// remaining (or overdue) distance.
@@ -113,10 +114,10 @@ class HistoryRecordTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return ListTile(
       onTap: onTap,
-      leading: Icon(
+      leading: AppIconView(
         record.source == MaintenanceRecordSource.businessInvoice
-            ? Icons.receipt_long_outlined
-            : Icons.edit_note,
+            ? AppIcon.invoice
+            : AppIcon.record,
       ),
       title: Text(record.title.of(context)),
       subtitle: Text(

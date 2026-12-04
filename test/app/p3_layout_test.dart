@@ -6,10 +6,12 @@ import 'package:autoteil/features/business/invoices/create_invoice_screen.dart';
 import 'package:autoteil/features/business/invoices/invoice_screens.dart';
 import 'package:autoteil/features/business/reports/reports_screen.dart';
 import 'package:autoteil/features/customer/parts/part_detail_screen.dart';
+import 'package:autoteil/core/icons/app_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/pump_demo_app.dart';
+import '../helpers/app_icon_finder.dart';
 
 /// Opens every Spare Parts Store tab and nested screen at 360×740 and fails
 /// on any layout overflow, in English (LTR) and Arabic (RTL).
@@ -105,9 +107,9 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.handyman_outlined), findsNothing);
+      expect(findAppIcon(AppIcon.service), findsNothing);
       for (var i = 0; i < 2; i++) {
-        final addPart = find.byIcon(Icons.add_box_outlined).first;
+        final addPart = findAppIcon(AppIcon.addBox).first;
         await tester.ensureVisible(addPart);
         await tester.pumpAndSettle();
         await tester.tap(addPart);

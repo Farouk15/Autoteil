@@ -8,6 +8,7 @@ import '../../../demo/logic/invoice_logic.dart';
 import '../../../demo/models/demo_catalog.dart';
 import '../../../demo/models/localized_text.dart';
 import '../../../demo/state/demo_controller.dart';
+import '../../../core/icons/app_icon.dart';
 
 /// The business used by the Service Center demo role.
 const serviceCenterId = DemoIds.demoServiceCenter;
@@ -74,20 +75,20 @@ class StockBadge extends StatelessWidget {
       return StatusBadge(
         label: l10n.stockBadgeOut,
         tone: StatusTone.error,
-        icon: Icons.remove_shopping_cart_outlined,
+        icon: AppIcon.outOfStock,
       );
     }
     if (product.isLowStock) {
       return StatusBadge(
         label: l10n.stockBadgeLow,
         tone: StatusTone.warning,
-        icon: Icons.warning_amber_rounded,
+        icon: AppIcon.warning,
       );
     }
     return StatusBadge(
       label: l10n.stockBadgeOk,
       tone: StatusTone.success,
-      icon: Icons.check_circle_outline,
+      icon: AppIcon.success,
     );
   }
 }
