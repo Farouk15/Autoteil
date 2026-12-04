@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../motion/app_motion.dart';
+import '../motion/motion_widgets.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
@@ -93,22 +95,29 @@ abstract final class AppTheme {
       dividerTheme: DividerThemeData(color: c.border, thickness: 1, space: 1),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: c.accent,
+          // The gradient below is the fill; the Material stays clear so the
+          // pressed scale doesn't reveal a flat edge. Disabled buttons keep
+          // the flat Material disabled colour.
+          backgroundColor: AppPalette.transparentBlack,
           foregroundColor: c.onAccent,
           minimumSize: buttonSize,
           shape: controlShape,
-          // Signature Racing Red → Hot Pink fill; disabled buttons keep the
-          // flat Material disabled colour.
+          // Signature Racing Red → Hot Pink fill with tactile press feedback
+          // (scales down while pressed, springs back on release).
           backgroundBuilder: (context, states, child) {
             if (states.contains(WidgetState.disabled)) {
               return child ?? const SizedBox.shrink();
             }
-            return DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: c.accentGradient,
-                borderRadius: BorderRadius.circular(AppRadii.control),
+            return PressScale(
+              pressed: states.contains(WidgetState.pressed),
+              scale: AppMotion.pressScaleButton,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: c.accentGradient,
+                  borderRadius: BorderRadius.circular(AppRadii.control),
+                ),
+                child: child,
               ),
-              child: child,
             );
           },
         ),

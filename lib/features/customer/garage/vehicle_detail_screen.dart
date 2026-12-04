@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/layout.dart';
@@ -12,6 +11,7 @@ import '../maintenance/maintenance_screen.dart';
 import 'mileage_sheet.dart';
 import 'vehicle_form_screen.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/brand_logos/vehicle_showcase.dart';
 
 class VehicleDetailScreen extends StatelessWidget {
   const VehicleDetailScreen({super.key, required this.vehicleId});
@@ -24,7 +24,6 @@ class VehicleDetailScreen extends StatelessWidget {
     final demo = DemoScope.of(context);
     final vehicle = demo.data.vehicleById(vehicleId);
     final format = AppFormat.of(context);
-    final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
 
     if (vehicle == null) {
@@ -60,20 +59,17 @@ class VehicleDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Icon(Icons.directions_car_filled, color: colors.emphasis),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(vehicle.displayName, style: text.titleLarge),
-                    ),
-                    if (selected)
-                      StatusBadge(
-                        label: l10n.vehicleSelectedBadge,
-                        tone: StatusTone.info,
-                        icon: Icons.check,
-                      ),
-                  ],
+                VehicleShowcase(
+                  make: vehicle.make,
+                  displayName: vehicle.displayName,
+                  nameStyle: text.titleLarge,
+                  trailing: selected
+                      ? StatusBadge(
+                          label: l10n.vehicleSelectedBadge,
+                          tone: StatusTone.info,
+                          icon: Icons.check,
+                        )
+                      : null,
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 Wrap(
@@ -94,10 +90,10 @@ class VehicleDetailScreen extends StatelessWidget {
                         label: l10n.labelEngineCode,
                         value: vehicle.engineCode!,
                       ),
-                    LabeledValue(
+                    LabeledValue.count(
                       label: l10n.labelMileage,
-                      value: format.mileage(vehicle.mileageKm),
-                      tabular: true,
+                      count: vehicle.mileageKm,
+                      formatCount: format.mileage,
                     ),
                     LabeledValue(label: l10n.labelPlate, value: vehicle.plate),
                   ],

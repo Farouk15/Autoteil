@@ -18,6 +18,7 @@ import '../maintenance/maintenance_screen.dart';
 import '../maintenance/maintenance_widgets.dart';
 import '../notifications/notifications_screen.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/brand_logos/vehicle_showcase.dart';
 
 /// Customer bottom-navigation tabs, in order (Garage opens from Home).
 enum CustomerTab { home, centers, parts, profile }
@@ -204,7 +205,6 @@ class _VehicleSummaryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final format = AppFormat.of(context);
-    final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
 
     return SurfaceCard(
@@ -212,15 +212,11 @@ class _VehicleSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              Icon(Icons.directions_car_filled, color: colors.emphasis),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(
-                child: Text(vehicle.displayName, style: text.titleLarge),
-              ),
-              const Icon(Icons.chevron_right),
-            ],
+          VehicleShowcase(
+            make: vehicle.make,
+            displayName: vehicle.displayName,
+            nameStyle: text.titleLarge,
+            trailing: const Icon(Icons.chevron_right),
           ),
           const SizedBox(height: AppSpacing.lg),
           Wrap(
@@ -236,10 +232,10 @@ class _VehicleSummaryCard extends StatelessWidget {
                 label: l10n.labelEngine,
                 value: vehicle.engineDisplacement,
               ),
-              LabeledValue(
+              LabeledValue.count(
                 label: l10n.labelMileage,
-                value: format.mileage(vehicle.mileageKm),
-                tabular: true,
+                count: vehicle.mileageKm,
+                formatCount: format.mileage,
               ),
               LabeledValue(label: l10n.labelPlate, value: vehicle.plate),
             ],

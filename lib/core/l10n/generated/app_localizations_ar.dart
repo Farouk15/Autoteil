@@ -1426,4 +1426,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapAttribution => '© مساهمو OpenStreetMap';
+
+  @override
+  String get loadingRideReady => 'نجهّز سيارتك…';
 }

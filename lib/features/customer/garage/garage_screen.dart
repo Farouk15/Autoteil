@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_colors.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/layout.dart';
@@ -10,6 +10,7 @@ import '../../../core/widgets/status_badge.dart';
 import '../../../demo/models/demo_vehicle.dart';
 import '../../../demo/state/demo_controller.dart';
 import 'vehicle_detail_screen.dart';
+import '../../../core/brand_logos/vehicle_showcase.dart';
 import 'vehicle_form_screen.dart';
 
 void openVehicle(BuildContext context, String vehicleId) {
@@ -92,37 +93,54 @@ class VehicleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final format = AppFormat.of(context);
-    final colors = AutoTeilColors.of(context);
     final text = Theme.of(context).textTheme;
 
     return SurfaceCard(
       onTap: onTap,
-      child: Row(
+      selected: selected,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(Icons.directions_car_filled, color: colors.emphasis, size: 32),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(vehicle.displayName, style: text.titleMedium),
-                Text(
-                  '${vehicle.year} · ${vehicle.engineDisplacement} · '
-                  '${format.mileage(vehicle.mileageKm)}',
-                  style: text.bodySmall,
-                ),
-                if (selected) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  StatusBadge(
-                    label: l10n.vehicleSelectedBadge,
-                    tone: StatusTone.info,
-                    icon: Icons.check,
-                  ),
-                ],
-              ],
+          VehicleShowcase(
+            make: vehicle.make,
+            displayName: vehicle.displayName,
+            nameStyle: text.titleMedium,
+            trailing: onTap != null ? const Icon(Icons.chevron_right) : null,
+          ),
+          Text(
+            '${vehicle.year} · ${vehicle.engineDisplacement} · '
+            '${format.mileage(vehicle.mileageKm)}',
+            style: text.bodySmall,
+            textAlign: TextAlign.center,
+          ),
+          // The "Selected" badge grows in and out with the selection.
+          AnimatedSize(
+            duration: AppMotion.of(context, AppMotion.short),
+            curve: AppMotion.ease,
+            alignment: Alignment.topCenter,
+            child: AnimatedSwitcher(
+              duration: AppMotion.of(context, AppMotion.short),
+              switchInCurve: AppMotion.spring,
+              switchOutCurve: AppMotion.ease,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(scale: animation, child: child),
+              ),
+              child: selected
+                  ? Padding(
+                      key: const ValueKey('selected'),
+                      padding: const EdgeInsets.only(top: AppSpacing.xs),
+                      child: Center(
+                        child: StatusBadge(
+                          label: l10n.vehicleSelectedBadge,
+                          tone: StatusTone.info,
+                          icon: Icons.check,
+                        ),
+                      ),
+                    )
+                  : const SizedBox(width: double.infinity),
             ),
           ),
-          if (onTap != null) const Icon(Icons.chevron_right),
         ],
       ),
     );

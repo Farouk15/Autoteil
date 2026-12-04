@@ -478,5 +478,9 @@
     }
   },
   "mapDemoLocationsNote": "Demo map positions are fictional and approximate.",
-  "mapAttribution": "© OpenStreetMap contributors"
+  "mapAttribution": "© OpenStreetMap contributors",
+  "loadingRideReady": "Getting your ride ready…",
+  "@loadingRideReady": {
+    "description": "Message on the full-screen loading state under the turning wheel."
+  }
 }

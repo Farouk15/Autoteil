@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../motion/motion_widgets.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
 import 'glass_backdrop.dart';
@@ -102,22 +103,48 @@ class SectionHeader extends StatelessWidget {
   }
 }
 
-/// Card with standard padding.
-class SurfaceCard extends StatelessWidget {
-  const SurfaceCard({super.key, required this.child, this.onTap});
+/// Card with standard padding. Tappable cards give tactile press feedback
+/// (a slight spring scale); [selected] fades in the Hot Pink selection
+/// outline.
+class SurfaceCard extends StatefulWidget {
+  const SurfaceCard({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.selected = false,
+  });
 
   final Widget child;
   final VoidCallback? onTap;
+  final bool selected;
+
+  @override
+  State<SurfaceCard> createState() => _SurfaceCardState();
+}
+
+class _SurfaceCardState extends State<SurfaceCard> {
+  bool _pressed = false;
+
+  void _onHighlight(bool value) {
+    if (value != _pressed) setState(() => _pressed = value);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return GlassCard(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: child,
+    return PressScale(
+      pressed: _pressed && widget.onTap != null,
+      child: SelectionOutline(
+        selected: widget.selected,
+        child: GlassCard(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: widget.onTap,
+            onHighlightChanged: _onHighlight,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: widget.child,
+            ),
+          ),
         ),
       ),
     );
@@ -131,11 +158,23 @@ class LabeledValue extends StatelessWidget {
     required this.label,
     required this.value,
     this.tabular = false,
-  });
+  }) : count = null,
+       formatCount = null;
+
+  /// An integer that rolls like an odometer when it changes (mileage).
+  const LabeledValue.count({
+    super.key,
+    required this.label,
+    required int this.count,
+    required String Function(int) this.formatCount,
+  }) : value = '',
+       tabular = true;
 
   final String label;
   final String value;
   final bool tabular;
+  final int? count;
+  final String Function(int)? formatCount;
 
   @override
   Widget build(BuildContext context) {
@@ -146,12 +185,19 @@ class LabeledValue extends StatelessWidget {
       children: [
         Text(label, style: theme.bodySmall),
         const SizedBox(height: AppSpacing.xxs),
-        Text(
-          value,
-          style: tabular
-              ? AppTypography.tabular(theme.titleSmall)
-              : theme.titleSmall,
-        ),
+        if (count case final count?)
+          AnimatedCount(
+            value: count,
+            format: formatCount!,
+            style: AppTypography.tabular(theme.titleSmall),
+          )
+        else
+          Text(
+            value,
+            style: tabular
+                ? AppTypography.tabular(theme.titleSmall)
+                : theme.titleSmall,
+          ),
       ],
     );
   }

@@ -141,6 +141,47 @@ exact brand value (white on `#D71920` is 5.2:1).
 -   Format currency consistently as EGP and support Arabic-localized
     formatting.
 
+### 2.5 Motion and micro-interactions
+
+Added 2026-12-04, adapted from the UI Moments gallery's motion language.
+Tokens live in `lib/core/motion/app_motion.dart`; reusable widgets in
+`lib/core/motion/motion_widgets.dart`.
+
+-   Durations: press 120 ms, short 240 ms (icons, badges, outlines,
+    content swaps), medium 380 ms (tab switch, list entrance), long
+    600 ms (odometer, progress fills). Stagger 40 ms per item, capped at
+    8 items.
+-   Curves: "spring", cubic-bezier(.3, 1.3, .5, 1), a single gentle
+    overshoot for things that move or scale. "Ease",
+    cubic-bezier(.16, 1, .3, 1), for fades and values. Numbers and
+    progress never overshoot.
+-   Tactile press: primary filled buttons scale to 0.96 and tappable cards
+    to 0.98 while pressed, and spring back on release. Destructive buttons
+    stay flat.
+-   Navigation: switching bottom tabs fades the new page in with a 0.985
+    to 1 scale, and every tab keeps its state. The selected nav icon pops
+    in with the spring. Page routes keep the platform transitions.
+-   Selection: a selected vehicle card fades in a 1.5 px Hot Pink
+    gradient outline (#FF2D8D to #D41475, mirrored in RTL), and its
+    "Selected" badge grows in.
+-   Vehicle change: the brand logo swaps with a scale-and-fade and the
+    name cross-fades.
+-   Mileage rolls like an odometer when it changes (Home, vehicle
+    detail). The first value shows without animation, and screen readers
+    hear only the final value.
+-   Maintenance reminders show a slim service-life bar: the share of the
+    interval used, by distance or time, whichever is further along. It is
+    coloured by status and fills on appear. It is visual only; the text
+    carries the information.
+-   Service history rows enter with a short staggered fade-and-lift.
+-   Loading: shimmer skeletons for content still loading (brand logo).
+    Loading-to-result changes cross-fade (map location line). The
+    full-screen wait uses the wheel loader (§7).
+-   Reduced motion: when the platform asks for it, every animation jumps
+    to its end state, and loops (wheel, shimmer) stand still.
+-   Not animated, on purpose: static text, form fields, financial values
+    other than mileage. Nothing animates just because it can.
+
 ## 3. Layout and components
 
 -   Base horizontal mobile margin: approximately 16dp.
@@ -326,6 +367,17 @@ unavailable actions.
 Avoid optimistic UI for invoice finalization, payments, inventory
 changes, consent, and other high-impact actions unless rollback is
 guaranteed. Show server-confirmed results.
+
+Branded loading screen (2026-12-04): a full-screen wait (for example
+app start-up once real data loads asynchronously) uses
+`AutoTeilLoadingScreen`: the AutoTeil wordmark, a code-drawn alloy wheel
+and tyre turning in a seamless loop (one turn per 1.4 s) over a soft Hot
+Pink Deep (#D41475) glow, and the message "Getting your ride ready…" /
+"نجهّز سيارتك…" in secondary text. The brake rotor, Hot Pink Deep
+caliper and light reflection stay still while the wheel turns. The wheel
+stays still when the platform requests reduced motion. Show it only
+while real work is pending, never with an artificial delay; short or
+inline waits keep a small progress indicator or skeleton.
 
 ## 8. Accessibility and localization
 

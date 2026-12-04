@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/formatters.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/motion/motion_widgets.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../demo/logic/maintenance_logic.dart';
@@ -15,6 +17,21 @@ class ReminderTile extends StatelessWidget {
   const ReminderTile({super.key, required this.estimate});
 
   final MaintenanceEstimate estimate;
+
+  /// Share of the service interval already used (0–1, past 1 is clamped),
+  /// by distance or time, whichever is further along. Null without an
+  /// interval or without a known remaining amount.
+  static double? usedShare(MaintenanceEstimate estimate) {
+    final item = estimate.item;
+    final shares = [
+      if (item.intervalKm case final km? when km > 0)
+        if (estimate.remainingKm case final left?) 1 - left / km,
+      if (item.intervalDays case final days? when days > 0)
+        if (estimate.remainingDays case final left?) 1 - left / days,
+    ];
+    if (shares.isEmpty) return null;
+    return shares.reduce((a, b) => a > b ? a : b).clamp(0.0, 1.0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +70,18 @@ class ReminderTile extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
+          if (usedShare(estimate) case final used?) ...[
+            const SizedBox(height: AppSpacing.xs),
+            // Visual only: the same information is in the text below.
+            ExcludeSemantics(
+              child: AnimatedProgressBar(
+                value: used,
+                color: MaintenanceStatusBadge.toneOf(estimate.status)
+                    .colorIn(AutoTeilColors.of(context)),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           Text(
             details.join(' · '),
             style: AppTypography.tabular(text.bodySmall),

@@ -13,37 +13,25 @@ class MaintenanceStatusBadge extends StatelessWidget {
 
   final MaintenanceStatus status;
 
+  /// Tone of [status]; also colours the reminder's progress bar.
+  static StatusTone toneOf(MaintenanceStatus status) => switch (status) {
+    MaintenanceStatus.ok => StatusTone.success,
+    MaintenanceStatus.upcoming || MaintenanceStatus.due => StatusTone.warning,
+    MaintenanceStatus.overdue => StatusTone.error,
+    MaintenanceStatus.unknown => StatusTone.neutral,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (label, tone, icon) = switch (status) {
-      MaintenanceStatus.ok => (
-        l10n.statusOk,
-        StatusTone.success,
-        Icons.check_circle_outline,
-      ),
-      MaintenanceStatus.upcoming => (
-        l10n.statusUpcoming,
-        StatusTone.warning,
-        Icons.schedule,
-      ),
-      MaintenanceStatus.due => (
-        l10n.statusDue,
-        StatusTone.warning,
-        Icons.warning_amber_rounded,
-      ),
-      MaintenanceStatus.overdue => (
-        l10n.statusOverdue,
-        StatusTone.error,
-        Icons.error_outline,
-      ),
-      MaintenanceStatus.unknown => (
-        l10n.statusUnknown,
-        StatusTone.neutral,
-        Icons.help_outline,
-      ),
+    final (label, icon) = switch (status) {
+      MaintenanceStatus.ok => (l10n.statusOk, Icons.check_circle_outline),
+      MaintenanceStatus.upcoming => (l10n.statusUpcoming, Icons.schedule),
+      MaintenanceStatus.due => (l10n.statusDue, Icons.warning_amber_rounded),
+      MaintenanceStatus.overdue => (l10n.statusOverdue, Icons.error_outline),
+      MaintenanceStatus.unknown => (l10n.statusUnknown, Icons.help_outline),
     };
-    return StatusBadge(label: label, tone: tone, icon: icon);
+    return StatusBadge(label: label, tone: toneOf(status), icon: icon);
   }
 }
 

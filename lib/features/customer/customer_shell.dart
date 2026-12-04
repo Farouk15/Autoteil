@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/role_exit_guard.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/motion/motion_widgets.dart';
 import 'centers/centers_screen.dart';
 import 'home/customer_home_screen.dart';
 import 'parts/parts_screen.dart';
@@ -34,29 +35,29 @@ class _CustomerShellState extends State<CustomerShell> {
     ];
     return RoleExitGuard(
       child: Scaffold(
-        body: IndexedStack(index: _index, children: pages),
+        body: FadeThroughIndexedStack(index: _index, children: pages),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
+              selectedIcon: const PopInIcon(Icons.home),
               label: l10n.navHome,
             ),
             NavigationDestination(
               icon: const Icon(Icons.build_outlined),
-              selectedIcon: const Icon(Icons.build),
+              selectedIcon: const PopInIcon(Icons.build),
               label: l10n.navCenters,
             ),
             NavigationDestination(
               icon: const Icon(Icons.settings_input_component_outlined),
-              selectedIcon: const Icon(Icons.settings_input_component),
+              selectedIcon: const PopInIcon(Icons.settings_input_component),
               label: l10n.navParts,
             ),
             NavigationDestination(
               icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
+              selectedIcon: const PopInIcon(Icons.person),
               label: l10n.navProfile,
             ),
           ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/motion/motion_widgets.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/inline_notice.dart';
@@ -97,13 +98,16 @@ class MaintenanceScreen extends StatelessWidget {
                 children: [
                   for (final (i, r) in history.indexed) ...[
                     if (i > 0) const Divider(),
-                    HistoryRecordTile(
-                      record: r,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => RecordDetailScreen(
-                            vehicleId: vehicle.id,
-                            recordId: r.id,
+                    EntranceTransition(
+                      index: i,
+                      child: HistoryRecordTile(
+                        record: r,
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => RecordDetailScreen(
+                              vehicleId: vehicle.id,
+                              recordId: r.id,
+                            ),
                           ),
                         ),
                       ),

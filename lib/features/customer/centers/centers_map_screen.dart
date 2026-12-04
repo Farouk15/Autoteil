@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/motion/app_motion.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/location/location_service.dart';
 import '../../../core/theme/app_colors.dart';
@@ -273,7 +274,15 @@ class _LocationNotice extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              line,
+              // "Locating…" gives way to the result with a cross-fade.
+              AnimatedSize(
+                duration: AppMotion.of(context, AppMotion.short),
+                curve: AppMotion.ease,
+                child: AnimatedSwitcher(
+                  duration: AppMotion.of(context, AppMotion.short),
+                  child: KeyedSubtree(key: ValueKey(status), child: line),
+                ),
+              ),
               const SizedBox(height: AppSpacing.xs),
               InlineNotice(
                 message: l10n.mapDemoLocationsNote,

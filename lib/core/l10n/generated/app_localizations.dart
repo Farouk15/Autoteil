@@ -2539,6 +2539,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'© OpenStreetMap contributors'**
   String get mapAttribution;
+
+  /// Message on the full-screen loading state under the turning wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your ride ready…'**
+  String get loadingRideReady;
 }
 
 class _AppLocalizationsDelegate

@@ -423,5 +423,6 @@
   "mapCloseCard": "إغلاق",
   "mapCenterMarker": "{name}، {area}. اضغط لعرض التفاصيل",
   "mapDemoLocationsNote": "مواقع الخريطة في العرض التجريبي وهمية وتقريبية.",
-  "mapAttribution": "© مساهمو OpenStreetMap"
+  "mapAttribution": "© مساهمو OpenStreetMap",
+  "loadingRideReady": "نجهّز سيارتك…"
 }

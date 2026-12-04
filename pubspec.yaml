@@ -96,6 +96,9 @@ flutter:
     # Welcome hero photo (supplied by the product owner; dealer watermark
     # cropped and plate blurred).
     - assets/images/hero_gt3rs.jpg
+    # Car brand logos, one per make, e.g. bmw.png, mercedes_benz.png,
+    # volkswagen.png (see lib/core/brand_logos/brand_logo_resolver.dart).
+    - assets/brands/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

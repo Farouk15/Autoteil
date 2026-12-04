@@ -3,7 +3,22 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-enum StatusTone { neutral, info, success, warning, error }
+enum StatusTone {
+  neutral,
+  info,
+  success,
+  warning,
+  error;
+
+  /// Foreground colour of this tone in the current theme.
+  Color colorIn(AutoTeilColors colors) => switch (this) {
+    StatusTone.neutral => colors.textSecondary,
+    StatusTone.info => colors.info,
+    StatusTone.success => colors.success,
+    StatusTone.warning => colors.warning,
+    StatusTone.error => colors.error,
+  };
+}
 
 /// Small pill with icon + text, so status is never conveyed by colour alone
 /// (DESIGN.md §8).
@@ -22,13 +37,7 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = AutoTeilColors.of(context);
-    final color = switch (tone) {
-      StatusTone.neutral => colors.textSecondary,
-      StatusTone.info => colors.info,
-      StatusTone.success => colors.success,
-      StatusTone.warning => colors.warning,
-      StatusTone.error => colors.error,
-    };
+    final color = tone.colorIn(colors);
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.sm,

@@ -1,0 +1,82 @@
+// Renders screens that carry the motion polish (end states).
+// Run: flutter test tool/screenshots/motion_capture_test.dart --update-goldens
+// Output: tool/screenshots/out/motion_*.png
+// ignore_for_file: invalid_use_of_visible_for_testing_member
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../test/helpers/pump_demo_app.dart';
+
+Future<void> _loadFont(String family, List<String> paths) async {
+  final loader = FontLoader(family);
+  for (final p in paths) {
+    final bytes = File(p).readAsBytesSync();
+    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+  }
+  await loader.load();
+}
+
+Future<void> _loadFonts() async {
+  const inter = 'assets/fonts/inter';
+  const noto = 'assets/fonts/noto_sans_arabic';
+  await _loadFont('Inter', [
+    '$inter/Inter-Regular.ttf',
+    '$inter/Inter-Medium.ttf',
+    '$inter/Inter-SemiBold.ttf',
+    '$inter/Inter-Bold.ttf',
+  ]);
+  await _loadFont('NotoSansArabic', [
+    '$noto/NotoSansArabic-Regular.ttf',
+    '$noto/NotoSansArabic-Medium.ttf',
+    '$noto/NotoSansArabic-SemiBold.ttf',
+    '$noto/NotoSansArabic-Bold.ttf',
+  ]);
+  final flutterRoot = Platform.environment['FLUTTER_ROOT']!;
+  await _loadFont('MaterialIcons', [
+    '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  ]);
+}
+
+Future<void> _tap(WidgetTester tester, String label) async {
+  final f = find.text(label).last;
+  await tester.ensureVisible(f);
+  await tester.pumpAndSettle();
+  await tester.tap(f);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUpAll(_loadFonts);
+  const size = Size(360, 780);
+  for (final dark in [false, true]) {
+    for (final lang in ['en', 'ar']) {
+      for (final page in ['garage', 'maintenance']) {
+        final name = 'motion_${page}_${lang}_${dark ? 'dark' : 'light'}';
+        testWidgets(name, (tester) async {
+          debugDisableShadows = false;
+          final h = await pumpDemoApp(tester, size: size, locale: Locale(lang));
+          if (dark) h.settings.setThemeMode(ThemeMode.dark);
+          await tester.pumpAndSettle();
+          final ar = lang == 'ar';
+          await _tap(tester, ar ? 'مالك السيارة' : 'Car Owner');
+          if (page == 'garage') {
+            await _tap(tester, ar ? 'مرآبي' : 'My Garage');
+          } else {
+            await _tap(tester, ar ? 'عرض الكل' : 'View all');
+          }
+          tester.view.devicePixelRatio = 2;
+          tester.view.physicalSize = size * 2;
+          await tester.pumpAndSettle();
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('out/$name.png'),
+          );
+          debugDisableShadows = true;
+        });
+      }
+    }
+  }
+}

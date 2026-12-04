@@ -4,6 +4,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../demo/models/demo_business.dart';
 import '../../app/role_exit_guard.dart';
+import '../../core/motion/motion_widgets.dart';
 import '../customer/parts/store_detail_screen.dart';
 import 'customers/customers_screen.dart';
 import 'dashboard/service_center_dashboard.dart';
@@ -109,7 +110,7 @@ class _BusinessShellState extends State<BusinessShell> {
 
   Widget _buildShell(BuildContext context) {
     final destinations = _destinations(AppLocalizations.of(context));
-    final body = IndexedStack(
+    final body = FadeThroughIndexedStack(
       index: _index,
       children: [for (final d in destinations) d.page],
     );
@@ -129,7 +130,7 @@ class _BusinessShellState extends State<BusinessShell> {
                   for (final d in destinations)
                     NavigationRailDestination(
                       icon: Icon(d.icon),
-                      selectedIcon: Icon(d.selectedIcon),
+                      selectedIcon: PopInIcon(d.selectedIcon),
                       label: Text(d.label),
                     ),
                 ],
@@ -151,7 +152,7 @@ class _BusinessShellState extends State<BusinessShell> {
           for (final d in destinations)
             NavigationDestination(
               icon: Icon(d.icon),
-              selectedIcon: Icon(d.selectedIcon),
+              selectedIcon: PopInIcon(d.selectedIcon),
               label: d.label,
             ),
         ],

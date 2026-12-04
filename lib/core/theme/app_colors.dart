@@ -78,9 +78,26 @@ abstract final class AppPalette {
 
   static const productImageBackground = white; // bg.product.image
 
+  // Loading screen alloy wheel (DESIGN.md §2.2). Drawn in code (no image
+  // asset); identical in light and dark, only the glow strength changes.
+  static const wheelTire = Color(0xFF16181B);
+  static const wheelTread = Color(0xFF2B3036);
+  static const wheelRimLight = Color(0xFFE6E8EB);
+  static const wheelRim = metallicSilver;
+  static const wheelRimShade = Color(0xFF6B727B);
+  static const wheelBarrel = Color(0xFF0B0C0E);
+  static const wheelRotor = Color(0xFF50565E);
+  static const wheelCaliper = hotPinkDeep;
+  static const wheelSpecular = Color(0x59FFFFFF); // white, 35%
+  static const lightWheelGlow = Color(0x47D41475); // hotPinkDeep, 28%
+  static const darkWheelGlow = Color(0x66D41475); // hotPinkDeep, 40%
+
   // Alpha masks (not visible colours) for fades.
   static const transparentBlack = Color(0x00000000);
   static const opaqueBlack = Color(0xFF000000);
+
+  /// Light plate behind car brand logos so dark logos read in dark mode.
+  static const brandLogoPlate = white;
 }
 
 /// Semantic colours exposed to widgets through the theme.
